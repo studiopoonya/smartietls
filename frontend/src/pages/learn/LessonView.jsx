@@ -14,9 +14,9 @@ function TheorySection({ section, index, colorHex }) {
 
   return (
     <div style={{ border: '1px solid var(--border)', borderRadius: 12, overflow: 'hidden', marginBottom: 10 }}>
-      <button type="button" aria-expanded={open} onClick={() => setOpen(o => !o)} style={{ width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '14px 18px', background: open ? `${colorHex}08` : 'var(--bg-card)', border: 'none', cursor: 'pointer', textAlign: 'left', gap: 12, borderBottom: open ? `1px solid ${colorHex}25` : 'none' }}>
+      <button type="button" aria-expanded={open} onClick={() => setOpen(o => !o)} style={{ width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '14px 18px', background: open ? `color-mix(in srgb, ${colorHex} 3%, transparent)` : 'var(--bg-card)', border: 'none', cursor: 'pointer', textAlign: 'left', gap: 12, borderBottom: open ? `1px solid color-mix(in srgb, ${colorHex} 15%, transparent)` : 'none' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-          <div style={{ width: 24, height: 24, borderRadius: 7, background: `${colorHex}20`, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+          <div style={{ width: 24, height: 24, borderRadius: 7, background: `color-mix(in srgb, ${colorHex} 13%, transparent)`, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
             <span style={{ fontFamily: 'var(--font-score)', fontSize: 12, fontWeight: 700, color: colorHex }}>{index + 1}</span>
           </div>
           <span style={{ fontSize: 14, fontWeight: 600, color: 'var(--text-primary)', fontFamily: 'var(--font-display)' }}>{section.heading}</span>
@@ -30,7 +30,7 @@ function TheorySection({ section, index, colorHex }) {
             <div style={{ padding: '16px 18px', background: 'var(--bg-card)' }}>
               <p style={{ fontSize: 14, color: 'var(--text-secondary)', lineHeight: 1.75, marginBottom: section.tips?.length ? 14 : 0, whiteSpace: 'pre-line' }}>{section.body}</p>
               {section.tips?.length > 0 && (
-                <div style={{ background: 'var(--bg-elevated)', border: `1px solid ${colorHex}20`, borderRadius: 10, padding: '12px 14px' }}>
+                <div style={{ background: 'var(--bg-elevated)', border: `1px solid color-mix(in srgb, ${colorHex} 13%, transparent)`, borderRadius: 10, padding: '12px 14px' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 8, fontSize: 12, fontWeight: 600, color: colorHex }}><Lightbulb size={13} /> Tips</div>
                   {section.tips.map((tip, i) => (
                     <div key={i} style={{ display: 'flex', gap: 8, marginBottom: i < section.tips.length - 1 ? 6 : 0 }}>
@@ -61,7 +61,7 @@ function BahasaExplanation({ slug, colorHex }) {
   }
 
   return (
-    <section aria-label="Penjelasan dalam Bahasa Indonesia" style={{ border: `2px solid ${colorHex}40`, borderRadius: 14, padding: '14px 16px', marginBottom: 20, background: 'var(--bg-card)' }}>
+    <section aria-label="Penjelasan dalam Bahasa Indonesia" style={{ border: `2px solid color-mix(in srgb, ${colorHex} 25%, transparent)`, borderRadius: 14, padding: '14px 16px', marginBottom: 20, background: 'var(--bg-card)' }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, marginBottom: 8 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 12, fontWeight: 700, color: colorHex, letterSpacing: '0.04em' }}><Languages size={14} /> PENJELASAN BAHASA INDONESIA</div>
         <button type="button" data-compact onClick={() => setOpen(false)} style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: 12, color: 'var(--text-muted)', textDecoration: 'underline' }}>Tutup</button>
@@ -83,7 +83,7 @@ function BahasaExplanation({ slug, colorHex }) {
             </div>
           ))}
           {data.takeaways.length > 0 && (
-            <div style={{ padding: '10px 12px', borderRadius: 10, background: `${colorHex}10`, marginTop: 6 }}>
+            <div style={{ padding: '10px 12px', borderRadius: 10, background: `color-mix(in srgb, ${colorHex} 6%, transparent)`, marginTop: 6 }}>
               <div style={{ fontSize: 12, fontWeight: 700, color: colorHex, marginBottom: 4 }}>INTINYA</div>
               {data.takeaways.map((item, i) => <div key={i} style={{ fontSize: 14, color: 'var(--text-primary)', lineHeight: 1.6 }}>✓ {item}</div>)}
             </div>
@@ -149,7 +149,7 @@ export default function LessonView() {
         <h1 style={{ fontSize: isMobile ? 22 : 26, fontFamily: 'var(--font-display)', marginBottom: 6, lineHeight: 1.25 }}>{lesson.title}</h1>
         <p style={{ fontSize: 14, color: 'var(--text-secondary)' }}>{lesson.description}</p>
         {isDone && (
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '10px 14px', marginTop: 12, background: `${colorHex}10`, border: `1px solid ${colorHex}30`, borderRadius: 10, fontSize: 13, color: colorHex, fontWeight: 500 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '10px 14px', marginTop: 12, background: `color-mix(in srgb, ${colorHex} 6%, transparent)`, border: `1px solid color-mix(in srgb, ${colorHex} 19%, transparent)`, borderRadius: 10, fontSize: 13, color: colorHex, fontWeight: 500 }}>
             <CheckCircle size={15} /> You have completed this lesson
           </div>
         )}
@@ -159,13 +159,13 @@ export default function LessonView() {
 
       {theory.length > 0 && (
         <div style={{ marginBottom: 24 }}>
-          <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--text-muted)', letterSpacing: '0.08em', marginBottom: 12 }}>CONCEPT</div>
+          <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--text-muted)', letterSpacing: '0.08em', marginBottom: 12 }}>STEP 1 · LEARN</div>
           {theory.map((section, i) => <TheorySection key={section.heading} section={section} index={i} colorHex={colorHex} />)}
         </div>
       )}
 
       {keyTakeaways.length > 0 && (
-        <div style={{ background: `${colorHex}08`, border: `1px solid ${colorHex}25`, borderRadius: 14, padding: '16px 18px', marginBottom: 28 }}>
+        <div style={{ background: `color-mix(in srgb, ${colorHex} 3%, transparent)`, border: `1px solid color-mix(in srgb, ${colorHex} 15%, transparent)`, borderRadius: 14, padding: '16px 18px', marginBottom: 28 }}>
           <div style={{ fontSize: 12, fontWeight: 600, color: colorHex, letterSpacing: '0.06em', marginBottom: 10, display: 'flex', alignItems: 'center', gap: 6 }}><Zap size={13} /> KEY TAKEAWAYS</div>
           {keyTakeaways.map((point, i) => (
             <div key={point} style={{ display: 'flex', gap: 10, marginBottom: i < keyTakeaways.length - 1 ? 8 : 0 }}>
@@ -177,7 +177,7 @@ export default function LessonView() {
       )}
 
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap', marginBottom: 12 }}>
-        <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--text-muted)', letterSpacing: '0.08em' }}>DRILL</div>
+        <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--text-muted)', letterSpacing: '0.08em' }}>STEP 2 · PRACTISE</div>
         {lesson.drills.some(d => d.evaluator === 'claude') && <FeedbackLanguageToggle />}
       </div>
       {lesson.drills.map(drill => <DrillCard key={drill.slug} drill={drill} colorHex={colorHex} />)}
@@ -186,7 +186,7 @@ export default function LessonView() {
         <div style={{ display: 'flex', gap: 10, marginTop: 8 }}>
           <Link to={`/learn/${skill}`} style={{ flex: 1, padding: 13, borderRadius: 12, border: '1px solid var(--border)', background: 'var(--bg-card)', color: 'var(--text-secondary)', textDecoration: 'none', fontSize: 14, fontWeight: 500, textAlign: 'center' }}>Back to modules</Link>
           {next && next.status !== 'locked' && (
-            <Link to={`/learn/${skill}/lesson/${next.slug}`} style={{ flex: 2, padding: 13, borderRadius: 12, background: colorHex, color: 'white', textDecoration: 'none', fontSize: 14, fontWeight: 700, fontFamily: 'var(--font-display)', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}>
+            <Link to={`/learn/${skill}/lesson/${next.slug}`} style={{ flex: 2, padding: 13, borderRadius: 12, background: 'var(--grad-primary)', color: 'var(--on-accent)', textDecoration: 'none', fontSize: 14, fontWeight: 700, fontFamily: 'var(--font-display)', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}>
               Next lesson <ArrowRight size={15} />
             </Link>
           )}

@@ -18,7 +18,7 @@ export default function BandScoreBar({ label, score, maxScore = 9 }) {
           initial={{ width: 0 }}
           animate={{ width: `${percent}%` }}
           transition={{ duration: 0.8, ease: 'easeOut' }}
-          style={{ height: '100%', background: `linear-gradient(90deg, ${color}, ${color}88)`, borderRadius: 3 }}
+          style={{ height: '100%', background: `linear-gradient(90deg, ${color}, color-mix(in srgb, ${color} 53%, transparent))`, borderRadius: 3 }}
         />
       </div>
     </div>

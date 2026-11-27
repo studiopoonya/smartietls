@@ -27,7 +27,7 @@ function LookupPanel({ word, setWord, onSubmit, isPending, definition, saving, o
       <button className="btn-primary" onClick={onSubmit} disabled={isPending || !word.trim()} style={{ width: '100%', padding: '11px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8 }}>
         {isPending ? (
           <>
-            <div style={{ width: 14, height: 14, border: '2px solid rgba(255,255,255,0.35)', borderTopColor: '#fff', borderRadius: '50%', animation: 'spin 0.7s linear infinite', flexShrink: 0 }} />
+            <div style={{ width: 14, height: 14, border: '2px solid rgba(0,0,0,0.2)', borderTopColor: 'var(--on-accent)', borderRadius: '50%', animation: 'spin 0.7s linear infinite', flexShrink: 0 }} />
             Looking up...
           </>
         ) : (
@@ -71,7 +71,7 @@ function LookupPanel({ word, setWord, onSubmit, isPending, definition, saving, o
 
             {/* IELTS tip */}
             {definition.ieltsUsage && (
-              <div style={{ background: 'rgba(124,58,237,0.08)', border: '1px solid rgba(124,58,237,0.2)', borderRadius: 8, padding: '10px 12px', marginBottom: 14 }}>
+              <div style={{ background: 'color-mix(in srgb, var(--accent-primary) 8%, transparent)', border: '1px solid color-mix(in srgb, var(--accent-primary) 20%, transparent)', borderRadius: 8, padding: '10px 12px', marginBottom: 14 }}>
                 <div style={{ fontSize: 12, color: 'var(--accent-primary)', fontWeight: 600, marginBottom: 3, textTransform: 'uppercase' }}>IELTS Tip</div>
                 <p style={{ fontSize: 12, color: 'var(--text-secondary)', lineHeight: 1.6, margin: 0 }}>{definition.ieltsUsage}</p>
               </div>
@@ -226,7 +226,7 @@ function FlashcardMode({ words, onClose }) {
                   </div>
                 </div>
                 {/* Back */}
-                <div style={{ position: 'absolute', inset: 0, backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden', transform: 'rotateY(180deg)', background: 'linear-gradient(135deg, rgba(124,58,237,0.12), rgba(6,182,212,0.06))', border: '1px solid rgba(124,58,237,0.3)', borderRadius: 20, padding: '24px 26px', boxShadow: '0 8px 40px rgba(124,58,237,0.15)', overflowY: 'auto' }}>
+                <div style={{ position: 'absolute', inset: 0, backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden', transform: 'rotateY(180deg)', background: 'linear-gradient(135deg, color-mix(in srgb, var(--accent-primary) 12%, transparent), color-mix(in srgb, var(--accent-primary) 6%, transparent))', border: '1px solid color-mix(in srgb, var(--accent-primary) 30%, transparent)', borderRadius: 20, padding: '24px 26px', boxShadow: '0 8px 40px color-mix(in srgb, var(--accent-primary) 15%, transparent)', overflowY: 'auto' }}>
                   <div style={{ fontSize: 22, fontWeight: 700, fontFamily: 'var(--font-display)', color: 'var(--accent-primary)', marginBottom: 10 }}>{card.word}</div>
                   <p style={{ fontSize: 14, color: 'var(--text-primary)', lineHeight: 1.75, marginBottom: 14, paddingLeft: 12, borderLeft: '3px solid var(--accent-primary)' }}>
                     {card.definition_data?.definition}
@@ -349,7 +349,7 @@ export default function Vocabulary() {
       <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} style={{ marginBottom: 20 }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <div style={{ width: 36, height: 36, background: 'rgba(124,58,237,0.15)', border: '1px solid rgba(124,58,237,0.3)', borderRadius: 10, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <div style={{ width: 36, height: 36, background: 'color-mix(in srgb, var(--accent-primary) 15%, transparent)', border: '1px solid color-mix(in srgb, var(--accent-primary) 30%, transparent)', borderRadius: 10, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
               <BookMarked size={16} style={{ color: 'var(--accent-primary)' }} />
             </div>
             <div>
@@ -360,7 +360,7 @@ export default function Vocabulary() {
           <div style={{ display: 'flex', gap: 8 }}>
             {(vocab?.total ?? 0) > 0 && (
               <button onClick={() => setShowFlashcard(true)}
-                style={{ padding: '9px 14px', fontSize: 13, display: 'flex', alignItems: 'center', gap: 6, background: 'rgba(124,58,237,0.15)', border: '1px solid rgba(124,58,237,0.3)', borderRadius: 10, color: 'var(--accent-primary)', cursor: 'pointer', fontWeight: 600, fontFamily: 'var(--font-display)' }}>
+                style={{ padding: '9px 14px', fontSize: 13, display: 'flex', alignItems: 'center', gap: 6, background: 'color-mix(in srgb, var(--accent-primary) 15%, transparent)', border: '1px solid color-mix(in srgb, var(--accent-primary) 30%, transparent)', borderRadius: 10, color: 'var(--accent-primary)', cursor: 'pointer', fontWeight: 600, fontFamily: 'var(--font-display)' }}>
                 <Brain size={14} /> {isMobile ? 'Flashcards' : 'Practice Flashcards'}
               </button>
             )}
@@ -462,7 +462,7 @@ export default function Vocabulary() {
                   {v.definition_data?.synonyms?.length > 0 && (
                     <div style={{ display: 'flex', gap: 5, flexWrap: 'wrap' }}>
                       {v.definition_data.synonyms.slice(0, 3).map((s, i) => (
-                        <span key={i} style={{ fontSize: 12, padding: '2px 7px', borderRadius: 20, background: 'rgba(124,58,237,0.12)', color: 'var(--accent-glow)', border: '1px solid rgba(124,58,237,0.2)', fontWeight: 500 }}>{s}</span>
+                        <span key={i} style={{ fontSize: 12, padding: '2px 7px', borderRadius: 20, background: 'color-mix(in srgb, var(--accent-primary) 12%, transparent)', color: 'var(--accent-glow)', border: '1px solid color-mix(in srgb, var(--accent-primary) 20%, transparent)', fontWeight: 500 }}>{s}</span>
                       ))}
                     </div>
                   )}
@@ -482,7 +482,7 @@ export default function Vocabulary() {
                   {v.definition_data?.synonyms?.length > 0 && (
                     <div style={{ display: 'flex', gap: 5, flexWrap: 'wrap', marginBottom: 10 }}>
                       {v.definition_data.synonyms.slice(0, 3).map((s, i) => (
-                        <span key={i} style={{ fontSize: 12, padding: '2px 7px', borderRadius: 20, background: 'rgba(124,58,237,0.12)', color: 'var(--accent-glow)', border: '1px solid rgba(124,58,237,0.2)', fontWeight: 500 }}>{s}</span>
+                        <span key={i} style={{ fontSize: 12, padding: '2px 7px', borderRadius: 20, background: 'color-mix(in srgb, var(--accent-primary) 12%, transparent)', color: 'var(--accent-glow)', border: '1px solid color-mix(in srgb, var(--accent-primary) 20%, transparent)', fontWeight: 500 }}>{s}</span>
                       ))}
                     </div>
                   )}

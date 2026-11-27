@@ -50,7 +50,7 @@ function QuestionPalette({ items, answers, onJump, isMobile }) {
       {items.map((item, i) => {
         const answered = !!answers[item.key];
         return (
-          <button key={item.key} type="button" aria-label={`Question ${i + 1}${answered ? ', answered' : ''}`} onClick={() => onJump(item)} style={{ width: 28, height: 28, flexShrink: 0, borderRadius: 8, fontFamily: 'var(--font-score)', fontSize: 12, cursor: 'pointer', border: `1px solid ${answered ? 'var(--accent-primary)' : 'var(--border)'}`, background: answered ? 'var(--accent-primary)' : 'var(--bg-card)', color: answered ? 'white' : 'var(--text-secondary)' }}>{i + 1}</button>
+          <button key={item.key} type="button" aria-label={`Question ${i + 1}${answered ? ', answered' : ''}`} onClick={() => onJump(item)} style={{ width: 28, height: 28, flexShrink: 0, borderRadius: 8, fontFamily: 'var(--font-score)', fontSize: 12, cursor: 'pointer', border: `1px solid ${answered ? 'var(--accent-primary)' : 'var(--border)'}`, background: answered ? 'var(--accent-lime)' : 'var(--bg-card)', color: answered ? 'var(--on-accent)' : 'var(--text-secondary)' }}>{i + 1}</button>
         );
       })}
     </div>
@@ -99,7 +99,7 @@ function PaneSwitch({ panes, active, onChange }) {
   return (
     <div role="tablist" style={{ display: 'flex', gap: 6, padding: '8px 12px', background: 'var(--bg-card)', borderBottom: '1px solid var(--border)' }}>
       {panes.map(([value, label]) => (
-        <button key={value} type="button" role="tab" aria-selected={active === value} onClick={() => onChange(value)} style={{ flex: 1, padding: '8px 12px', borderRadius: 12, fontSize: 14, fontWeight: 700, fontFamily: 'var(--font-display)', cursor: 'pointer', border: 'none', background: active === value ? 'var(--accent-primary)' : 'var(--bg-elevated)', color: active === value ? 'white' : 'var(--text-secondary)' }}>{label}</button>
+        <button key={value} type="button" role="tab" aria-selected={active === value} onClick={() => onChange(value)} style={{ flex: 1, padding: '8px 12px', borderRadius: 12, fontSize: 14, fontWeight: 700, fontFamily: 'var(--font-display)', cursor: 'pointer', border: 'none', background: active === value ? 'var(--accent-lime)' : 'var(--bg-elevated)', color: active === value ? 'var(--on-accent)' : 'var(--text-secondary)' }}>{label}</button>
       ))}
     </div>
   );

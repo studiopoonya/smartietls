@@ -5,7 +5,7 @@ export const useAppStore = create(persist(
   (set) => ({
     user: null,
     isAuthenticated: false,
-    theme: 'light',
+    theme: 'dark',
     setUser: (user) => set({ user, isAuthenticated: !!user }),
     updateUser: (updates) => set((state) => ({ user: { ...state.user, ...updates } })),
     logout: () => {
@@ -17,8 +17,9 @@ export const useAppStore = create(persist(
   {
     name: 'ielts-store',
     partialize: (state) => ({ user: state.user, isAuthenticated: state.isAuthenticated, theme: state.theme }),
-    // Version 1 introduced the bright theme: everyone moves to it once and can still switch back with the toggle.
-    version: 1,
-    migrate: (state, version) => (version < 1 ? { ...state, theme: 'light' } : state),
+    // Version 2 introduced the graphite and lime design, which is dark first: everyone moves to it
+    // once and can still switch to light with the toggle.
+    version: 2,
+    migrate: (state, version) => (version < 2 ? { ...state, theme: 'dark' } : state),
   }
 ));

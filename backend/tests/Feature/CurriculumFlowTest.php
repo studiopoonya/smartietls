@@ -230,6 +230,38 @@ class CurriculumFlowTest extends TestCase
         $this->assertArrayNotHasKey('correction', $daily);
     }
 
+    public function test_placement_writing_and_speaking_prompts_vary_between_learners_but_not_for_one(): void
+    {
+        $this->complete('diagnostic_listening', 'diagnostic_reading');
+        $prompt = fn (string $lesson, string $key) => $this->getJson("/api/curriculum/lessons/{$lesson}")->assertOk()->json("drills.0.payload.{$key}");
+
+        $mine = $prompt('diagnostic_writing', 'task');
+        $this->assertSame($mine, $prompt('diagnostic_writing', 'task'), 'The prompt must not change between visits.');
+        $this->assertNull($this->getJson('/api/curriculum/lessons/diagnostic_writing')->json('drills.0.payload.variants'));
+
+        // Grading uses the same prompt the learner saw.
+        $this->fakeClaude(['band' => 6, 'meetsStepGoal' => true, 'feedback' => 'x', 'errors' => []]);
+        $this->postJson('/api/drills/diagnostic_writing_intro/submit', ['text' => str_repeat('working from home has clear benefits ', 8)])->assertOk();
+        Http::assertSent(fn ($request) => str_contains($request->data()['messages'][0]['content'] ?? '', "Task: {$mine}"));
+
+        // Across several learners, more than one prompt is handed out, for both skills.
+        $tasks = [];
+        $questions = [];
+        foreach (range(1, 12) as $i) {
+            Sanctum::actingAs(User::factory()->create());
+            LessonCompletion::insert([
+                ['user_id' => auth()->id(), 'lesson_id' => 'diagnostic_listening', 'completed_at' => now()],
+                ['user_id' => auth()->id(), 'lesson_id' => 'diagnostic_reading', 'completed_at' => now()],
+                ['user_id' => auth()->id(), 'lesson_id' => 'diagnostic_writing', 'completed_at' => now()],
+            ]);
+            $tasks[] = $prompt('diagnostic_writing', 'task');
+            $questions[] = $prompt('diagnostic_speaking', 'question');
+            $this->assertCount(4, $this->getJson('/api/curriculum/lessons/diagnostic_speaking')->json('drills.0.payload.cuePoints'));
+        }
+        $this->assertGreaterThan(1, count(array_unique($tasks)));
+        $this->assertGreaterThan(1, count(array_unique($questions)));
+    }
+
     public function test_error_practice_clears_an_item_after_two_correct_reviews(): void
     {
         $entry = ErrorLogEntry::create(['user_id' => $this->user->id, 'skill' => 'writing', 'category' => 'grammar', 'fingerprint' => sha1('x'), 'original' => 'people thinks', 'correction' => 'people think', 'status' => 'quarantined', 'next_review_at' => now()]);

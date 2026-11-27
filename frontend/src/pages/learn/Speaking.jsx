@@ -16,89 +16,111 @@ const SpeechRecognitionAPI = typeof window !== 'undefined'
   ? (window.SpeechRecognition || window.webkitSpeechRecognition || null)
   : null;
 
-const PART_COLORS = { 1: '#6A35E8', 2: '#0A7A9E', 3: '#0A7F5C' };
+const PART_COLORS = { 1: 'var(--accent-primary)', 2: 'var(--accent-primary)', 3: 'var(--accent-primary)' };
 const PART_LABELS = {
   1: 'Part 1 — Introduction & Interview',
   2: 'Part 2 — Individual Long Turn',
   3: 'Part 3 — Two-way Discussion',
 };
 
-/* ─── Per-answer feedback panel ─── */
+/* ─── Per-answer feedback, shown below the answer ─── */
+const sectionTitle = (color) => ({ fontSize: 12, color, fontWeight: 700, marginBottom: 8, textTransform: 'uppercase', letterSpacing: '0.04em' });
+
 function FeedbackCard({ feedback, isMobile }) {
+  const ref = useRef(null);
+
+  // The feedback appears under the answer, so bring it into view instead of making the learner scroll.
+  useEffect(() => {
+    if (feedback) ref.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, [feedback]);
+
   if (!feedback) return null;
   const { scores, grammarErrors, vocabularyUpgrades, betterPhrasing, strengths, tips } = feedback;
+  const twoColumns = { display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1fr 1fr', gap: isMobile ? 12 : 18 };
+
   return (
-    <motion.div initial={{ opacity: 0, x: isMobile ? 0 : 20 }} animate={{ opacity: 1, x: 0 }}>
-      <GlowCard style={{ padding: 18, marginBottom: 12 }}>
-        <div style={{ fontSize: 12, fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', marginBottom: 14, letterSpacing: '0.06em' }}>Answer Feedback</div>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', gap: 8, marginBottom: 14 }}>
+    <motion.div ref={ref} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} style={{ scrollMarginTop: isMobile ? 76 : 20 }}>
+      <GlowCard hover={false} style={{ padding: isMobile ? 16 : 22, marginBottom: 12 }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap', marginBottom: 16 }}>
+          <div style={{ fontSize: 12, fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.06em' }}>Answer Feedback</div>
+        </div>
+
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', gap: 8, marginBottom: 18 }}>
           {[['Overall', scores?.overall], ['Fluency', scores?.fluency], ['Vocab', scores?.vocabulary], ['Grammar', scores?.grammar]].map(([label, val]) => (
-            <div key={label} style={{ textAlign: 'center', padding: '8px 4px', background: 'var(--bg-elevated)', borderRadius: 8 }}>
-              <div style={{ fontFamily: 'var(--font-score)', fontSize: 20, fontWeight: 700, color: getBandColor(val) }}>{val ?? '–'}</div>
+            <div key={label} style={{ textAlign: 'center', padding: '10px 4px', background: 'var(--bg-elevated)', borderRadius: 12 }}>
+              <div style={{ fontFamily: 'var(--font-score)', fontSize: isMobile ? 20 : 24, fontWeight: 700, color: getBandColor(val) }}>{val ?? '–'}</div>
               <div style={{ fontSize: 12, color: 'var(--text-muted)', marginTop: 2 }}>{label}</div>
             </div>
           ))}
         </div>
 
-        {grammarErrors?.length > 0 && (
-          <div style={{ marginBottom: 12 }}>
-            <div style={{ fontSize: 12, color: 'var(--accent-danger)', fontWeight: 600, marginBottom: 8, textTransform: 'uppercase' }}>Grammar Fixes</div>
-            {grammarErrors.slice(0, 3).map((e, i) => (
-              <div key={i} style={{ marginBottom: 8, padding: '8px 10px', background: 'rgba(239,68,68,0.06)', border: '1px solid rgba(239,68,68,0.15)', borderRadius: 8 }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
-                  <span style={{ fontSize: 12, color: 'var(--accent-danger)', fontFamily: 'var(--font-score)', textDecoration: 'line-through' }}>{e.original}</span>
-                  <span style={{ color: 'var(--text-muted)' }}>→</span>
-                  <span style={{ fontSize: 12, color: 'var(--accent-success)', fontFamily: 'var(--font-score)', fontWeight: 700 }}>{e.corrected}</span>
-                </div>
-                <div style={{ fontSize: 12, color: 'var(--text-muted)', marginTop: 3 }}>{e.explanation}</div>
+        {(grammarErrors?.length > 0 || vocabularyUpgrades?.length > 0) && (
+          <div style={{ ...twoColumns, marginBottom: 16 }}>
+            {grammarErrors?.length > 0 && (
+              <div>
+                <div style={sectionTitle('var(--accent-danger)')}>Grammar Fixes</div>
+                {grammarErrors.slice(0, 4).map((e, i) => (
+                  <div key={i} style={{ marginBottom: 8, padding: '9px 11px', background: 'var(--mark-error)', borderRadius: 10 }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap', fontSize: 13 }}>
+                      <span style={{ color: 'var(--accent-danger)', textDecoration: 'line-through' }}>{e.original}</span>
+                      <span style={{ color: 'var(--text-muted)' }}>→</span>
+                      <span style={{ color: 'var(--accent-success)', fontWeight: 700 }}>{e.corrected}</span>
+                    </div>
+                    {e.explanation && <div style={{ fontSize: 12, color: 'var(--text-secondary)', marginTop: 3, lineHeight: 1.5 }}>{e.explanation}</div>}
+                  </div>
+                ))}
               </div>
-            ))}
-          </div>
-        )}
-
-        {vocabularyUpgrades?.length > 0 && (
-          <div style={{ marginBottom: 12 }}>
-            <div style={{ fontSize: 12, color: '#AE5408', fontWeight: 600, marginBottom: 8, textTransform: 'uppercase' }}>Vocab Upgrades</div>
-            {vocabularyUpgrades.slice(0, 3).map((v, i) => (
-              <div key={i} style={{ marginBottom: 6, padding: '7px 10px', background: 'rgba(245,158,11,0.06)', border: '1px solid rgba(245,158,11,0.15)', borderRadius: 8 }}>
-                <span style={{ fontSize: 12, color: 'var(--accent-danger)', fontFamily: 'var(--font-score)' }}>{v.original}</span>
-                <span style={{ color: 'var(--text-muted)', margin: '0 6px' }}>→</span>
-                <span style={{ fontSize: 12, color: 'var(--accent-success)', fontFamily: 'var(--font-score)', fontWeight: 700 }}>{v.suggestion}</span>
-                {v.reason && <div style={{ fontSize: 12, color: 'var(--text-muted)', marginTop: 2 }}>{v.reason}</div>}
+            )}
+            {vocabularyUpgrades?.length > 0 && (
+              <div>
+                <div style={sectionTitle('var(--accent-warning)')}>Vocab Upgrades</div>
+                {vocabularyUpgrades.slice(0, 4).map((v, i) => (
+                  <div key={i} style={{ marginBottom: 8, padding: '9px 11px', background: 'var(--mark-word)', borderRadius: 10 }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap', fontSize: 13 }}>
+                      <span style={{ color: 'var(--accent-danger)' }}>{v.original}</span>
+                      <span style={{ color: 'var(--text-muted)' }}>→</span>
+                      <span style={{ color: 'var(--accent-success)', fontWeight: 700 }}>{v.suggestion}</span>
+                    </div>
+                    {v.reason && <div style={{ fontSize: 12, color: 'var(--text-secondary)', marginTop: 3, lineHeight: 1.5 }}>{v.reason}</div>}
+                  </div>
+                ))}
               </div>
-            ))}
+            )}
           </div>
         )}
 
         {betterPhrasing && (
-          <div style={{ marginBottom: 12 }}>
-            <div style={{ fontSize: 12, color: 'var(--accent-primary)', fontWeight: 600, marginBottom: 6, textTransform: 'uppercase' }}>Better Phrasing</div>
-            <div style={{ fontSize: 13, color: 'var(--text-secondary)', lineHeight: 1.7, padding: '10px 12px', background: 'rgba(124,58,237,0.07)', border: '1px solid rgba(124,58,237,0.15)', borderRadius: 8, fontStyle: 'italic' }}>
+          <div style={{ marginBottom: 16 }}>
+            <div style={sectionTitle('var(--accent-primary)')}>Better Phrasing</div>
+            <div style={{ fontSize: 14, color: 'var(--text-primary)', lineHeight: 1.7, padding: '12px 14px', background: 'var(--glow-purple)', border: '1px solid var(--border-glow)', borderRadius: 12, fontStyle: 'italic' }}>
               "{betterPhrasing}"
             </div>
           </div>
         )}
 
-        {strengths?.length > 0 && (
-          <div>
-            <div style={{ fontSize: 12, color: 'var(--accent-success)', fontWeight: 600, marginBottom: 6, textTransform: 'uppercase' }}>Strengths</div>
-            {strengths.map((s, i) => (
-              <div key={i} style={{ fontSize: 12, color: 'var(--text-secondary)', marginBottom: 4, paddingLeft: 10, borderLeft: '2px solid var(--accent-success)' }}>{s}</div>
-            ))}
+        {(strengths?.length > 0 || tips?.length > 0) && (
+          <div style={twoColumns}>
+            {strengths?.length > 0 && (
+              <div>
+                <div style={sectionTitle('var(--accent-success)')}>Strengths</div>
+                {strengths.map((s, i) => (
+                  <div key={i} style={{ fontSize: 13, color: 'var(--text-secondary)', marginBottom: 6, paddingLeft: 10, borderLeft: '2px solid var(--accent-success)', lineHeight: 1.5 }}>{s}</div>
+                ))}
+              </div>
+            )}
+            {tips?.length > 0 && (
+              <div>
+                <div style={sectionTitle('var(--accent-secondary)')}>Tips</div>
+                {tips.map((t, i) => (
+                  <div key={i} style={{ display: 'flex', gap: 7, fontSize: 13, color: 'var(--text-secondary)', marginBottom: 6, lineHeight: 1.5 }}>
+                    <span style={{ color: 'var(--accent-primary)', flexShrink: 0 }}>→</span>{t}
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
         )}
       </GlowCard>
-
-      {tips?.length > 0 && (
-        <GlowCard style={{ padding: 16 }}>
-          <div style={{ fontSize: 12, color: 'var(--accent-secondary)', fontWeight: 600, marginBottom: 8, textTransform: 'uppercase' }}>Tips</div>
-          {tips.map((t, i) => (
-            <div key={i} style={{ display: 'flex', gap: 7, fontSize: 12, color: 'var(--text-muted)', marginBottom: 5 }}>
-              <span style={{ color: 'var(--accent-primary)', flexShrink: 0 }}>→</span>{t}
-            </div>
-          ))}
-        </GlowCard>
-      )}
     </motion.div>
   );
 }
@@ -441,7 +463,7 @@ export default function Speaking() {
     return (
       <div style={{ padding: pad, maxWidth: isMobile ? '100%' : 700, margin: '0 auto' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 24 }}>
-          <div style={{ width: 36, height: 36, background: 'rgba(6,182,212,0.15)', border: '1px solid rgba(6,182,212,0.3)', borderRadius: 10, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <div style={{ width: 36, height: 36, background: 'color-mix(in srgb, var(--accent-primary) 15%, transparent)', border: '1px solid color-mix(in srgb, var(--accent-primary) 30%, transparent)', borderRadius: 10, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
             <Mic size={16} style={{ color: 'var(--accent-secondary)' }} />
           </div>
           <h1 style={{ fontSize: isMobile ? 20 : 26 }}>Speaking Practice</h1>
@@ -456,7 +478,7 @@ export default function Speaking() {
       {/* Header */}
       <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} style={{ marginBottom: 20 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 4 }}>
-          <div style={{ width: 36, height: 36, background: 'rgba(6,182,212,0.15)', border: '1px solid rgba(6,182,212,0.3)', borderRadius: 10, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <div style={{ width: 36, height: 36, background: 'color-mix(in srgb, var(--accent-primary) 15%, transparent)', border: '1px solid color-mix(in srgb, var(--accent-primary) 30%, transparent)', borderRadius: 10, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
             <Mic size={16} style={{ color: 'var(--accent-secondary)' }} />
           </div>
           <h1 style={{ fontSize: isMobile ? 20 : 26 }}>Speaking Practice</h1>
@@ -467,8 +489,8 @@ export default function Speaking() {
       {/* ── Start screen ── */}
       {phase === 'start' && (
         <GlowCard style={{ padding: isMobile ? 28 : 48, textAlign: 'center', maxWidth: 520, margin: '0 auto' }}>
-          <div style={{ width: 72, height: 72, borderRadius: '50%', background: 'linear-gradient(135deg, var(--accent-secondary), var(--accent-primary))', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 20px', boxShadow: '0 0 48px rgba(6,182,212,0.35)' }}>
-            <Mic size={30} color="white" />
+          <div style={{ width: 72, height: 72, borderRadius: '50%', background: 'var(--grad-primary)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 20px', boxShadow: 'var(--button-shadow)' }}>
+            <Mic size={30} color="var(--on-lime)" />
           </div>
           <h2 style={{ fontSize: isMobile ? 20 : 24, marginBottom: 10 }}>IELTS Speaking Test</h2>
           <p style={{ color: 'var(--text-secondary)', fontSize: 14, lineHeight: 1.7, marginBottom: 20, maxWidth: 360, margin: '0 auto 20px' }}>
@@ -476,7 +498,7 @@ export default function Speaking() {
           </p>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: 8, marginBottom: 24 }}>
             {[[1,'Part 1','4 questions','Introduction'],[2,'Part 2','1 cue card','Long Turn'],[3,'Part 3','3 questions','Discussion']].map(([p, label, count, desc]) => (
-              <div key={p} style={{ padding: '12px 8px', background: 'var(--bg-elevated)', borderRadius: 10, border: `1px solid ${PART_COLORS[p]}30` }}>
+              <div key={p} style={{ padding: '12px 8px', background: 'var(--bg-elevated)', borderRadius: 10, border: `1px solid color-mix(in srgb, ${PART_COLORS[p]} 19%, transparent)` }}>
                 <div style={{ fontSize: 12, fontWeight: 700, color: PART_COLORS[p], marginBottom: 2 }}>{label}</div>
                 <div style={{ fontSize: 12, color: 'var(--text-muted)' }}>{count}</div>
                 <div style={{ fontSize: 12, color: 'var(--text-muted)', opacity: 0.6 }}>{desc}</div>
@@ -485,7 +507,7 @@ export default function Speaking() {
           </div>
           {hasSpeech
             ? <div style={{ display: 'flex', gap: 6, alignItems: 'center', justifyContent: 'center', background: 'rgba(16,185,129,0.1)', border: '1px solid rgba(16,185,129,0.2)', borderRadius: 8, padding: '8px 14px', marginBottom: 20, fontSize: 13, color: 'var(--accent-success)' }}><Mic size={13} /> Microphone available</div>
-            : <div style={{ background: 'rgba(245,158,11,0.1)', border: '1px solid rgba(245,158,11,0.2)', borderRadius: 8, padding: '8px 14px', marginBottom: 20, fontSize: 13, color: '#AE5408' }}>Voice not supported — use text input</div>
+            : <div style={{ background: 'rgba(245,158,11,0.1)', border: '1px solid rgba(245,158,11,0.2)', borderRadius: 8, padding: '8px 14px', marginBottom: 20, fontSize: 13, color: 'var(--accent-warning)' }}>Voice not supported — use text input</div>
           }
           {genError && (
             <div style={{ display: 'flex', gap: 8, alignItems: 'center', background: 'rgba(239,68,68,0.1)', border: '1px solid rgba(239,68,68,0.3)', borderRadius: 8, padding: '10px 14px', marginBottom: 16, fontSize: 13, color: 'var(--accent-danger)' }}>
@@ -521,7 +543,7 @@ export default function Speaking() {
             })}
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: !isMobile && phase === 'feedback' ? '1fr 360px' : '1fr', gap: 20 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: 20 }}>
             <div>
               {/* Part label */}
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 10 }}>
@@ -539,23 +561,23 @@ export default function Speaking() {
               {currentPart === 2 && (
                 <GlowCard style={{ padding: isMobile ? 16 : 22, marginBottom: 14 }} hover={false}>
                   <div style={{ fontSize: 12, color: 'var(--accent-secondary)', fontWeight: 700, textTransform: 'uppercase', marginBottom: 10 }}>Cue Card</div>
-                  <div style={{ fontSize: isMobile ? 16 : 18, fontWeight: 700, color: 'var(--text-primary)', marginBottom: 14, padding: '12px 14px', background: 'rgba(6,182,212,0.08)', border: '1px solid rgba(6,182,212,0.2)', borderRadius: 10, lineHeight: 1.4 }}>
+                  <div style={{ fontSize: isMobile ? 16 : 18, fontWeight: 700, color: 'var(--text-primary)', marginBottom: 14, padding: '12px 14px', background: 'color-mix(in srgb, var(--accent-primary) 8%, transparent)', border: '1px solid color-mix(in srgb, var(--accent-primary) 20%, transparent)', borderRadius: 10, lineHeight: 1.4 }}>
                     {questions.part2.topic}
                   </div>
                   <div style={{ fontSize: 12, color: 'var(--text-muted)', fontWeight: 600, marginBottom: 8, textTransform: 'uppercase' }}>You should say:</div>
                   {questions.part2.points?.map((pt, i) => (
                     <div key={i} style={{ display: 'flex', gap: 8, marginBottom: 7, alignItems: 'flex-start' }}>
-                      <div style={{ width: 18, height: 18, borderRadius: '50%', background: 'rgba(6,182,212,0.15)', border: '1px solid rgba(6,182,212,0.3)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, fontSize: 12, fontWeight: 700, color: 'var(--accent-secondary)' }}>{i + 1}</div>
+                      <div style={{ width: 18, height: 18, borderRadius: '50%', background: 'color-mix(in srgb, var(--accent-primary) 15%, transparent)', border: '1px solid color-mix(in srgb, var(--accent-primary) 30%, transparent)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, fontSize: 12, fontWeight: 700, color: 'var(--accent-secondary)' }}>{i + 1}</div>
                       <span style={{ fontSize: 13, color: 'var(--text-secondary)', lineHeight: 1.5 }}>{pt}</span>
                     </div>
                   ))}
                   {(prepActive || !prepDone) && phase !== 'feedback' && (
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '10px 14px', background: 'var(--bg-elevated)', borderRadius: 10, marginTop: 14 }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                        <Clock size={14} style={{ color: '#AE5408' }} />
+                        <Clock size={14} style={{ color: 'var(--accent-warning)' }} />
                         <span style={{ fontSize: 13, color: 'var(--text-muted)' }}>Preparation time</span>
                       </div>
-                      <span style={{ fontFamily: 'var(--font-score)', fontSize: 22, fontWeight: 700, color: prepTimeLeft <= 10 ? 'var(--accent-danger)' : '#AE5408' }}>
+                      <span style={{ fontFamily: 'var(--font-score)', fontSize: 22, fontWeight: 700, color: prepTimeLeft <= 10 ? 'var(--accent-danger)' : 'var(--accent-warning)' }}>
                         0:{String(prepTimeLeft).padStart(2, '0')}
                       </span>
                     </div>
@@ -612,8 +634,8 @@ export default function Speaking() {
                             </>
                           )}
                           <button onClick={isRecording ? stopRecording : startRecording} disabled={isEvaluating}
-                            style={{ width: 56, height: 56, borderRadius: '50%', border: 'none', cursor: isEvaluating ? 'not-allowed' : 'pointer', background: isRecording ? 'linear-gradient(135deg, #D5301F, #DC2626)' : 'linear-gradient(135deg, var(--accent-secondary), var(--accent-primary))', display: 'flex', alignItems: 'center', justifyContent: 'center', transition: 'all 0.2s', boxShadow: isRecording ? '0 0 24px rgba(239,68,68,0.5)' : '0 0 24px rgba(6,182,212,0.3)', opacity: isEvaluating ? 0.5 : 1 }}>
-                            {isRecording ? <MicOff size={22} color="white" /> : <Mic size={22} color="white" />}
+                            style={{ width: 56, height: 56, borderRadius: '50%', border: 'none', cursor: isEvaluating ? 'not-allowed' : 'pointer', background: isRecording ? 'linear-gradient(135deg, #D5301F, #DC2626)' : 'var(--grad-primary)', display: 'flex', alignItems: 'center', justifyContent: 'center', transition: 'all 0.2s', boxShadow: isRecording ? '0 0 24px rgba(239,68,68,0.5)' : 'var(--button-shadow)', opacity: isEvaluating ? 0.5 : 1 }}>
+                            {isRecording ? <MicOff size={22} color="white" /> : <Mic size={22} color="var(--on-lime)" />}
                           </button>
                         </div>
                         <div style={{ flex: 1 }}>
@@ -622,7 +644,7 @@ export default function Speaking() {
                             const progress = Math.min(1, recordingSecs / target);
                             const fmt = s => `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
                             const reached = recordingSecs >= target;
-                            const timerColor = reached ? 'var(--accent-success)' : recordingSecs >= target * 0.5 ? '#AE5408' : 'var(--accent-danger)';
+                            const timerColor = reached ? 'var(--accent-success)' : recordingSecs >= target * 0.5 ? 'var(--accent-warning)' : 'var(--accent-danger)';
                             return (
                               <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
                                 {/* Timer row */}
@@ -634,14 +656,14 @@ export default function Speaking() {
                                 </div>
                                 {/* Duration progress bar */}
                                 <div style={{ height: 3, borderRadius: 2, background: 'rgba(255,255,255,0.08)', overflow: 'hidden' }}>
-                                  <div style={{ height: '100%', width: `${progress * 100}%`, borderRadius: 2, background: reached ? 'var(--accent-success)' : '#AE5408', transition: 'width 0.9s linear, background 0.3s' }} />
+                                  <div style={{ height: '100%', width: `${progress * 100}%`, borderRadius: 2, background: reached ? 'var(--accent-success)' : 'var(--accent-warning)', transition: 'width 0.9s linear, background 0.3s' }} />
                                 </div>
                                 {/* Audio level bars */}
                                 <div style={{ display: 'flex', alignItems: 'flex-end', gap: 3, height: 22 }}>
                                   {audioLevels.map((level, i) => {
                                     const h = Math.max(3, Math.round(level * 22));
                                     return (
-                                      <div key={i} style={{ width: 4, height: h, borderRadius: 2, background: level > 0.5 ? '#D5301F' : level > 0.2 ? '#AE5408' : 'rgba(239,68,68,0.35)', transition: 'height 80ms ease, background 80ms ease' }} />
+                                      <div key={i} style={{ width: 4, height: h, borderRadius: 2, background: level > 0.5 ? '#D5301F' : level > 0.2 ? 'var(--accent-warning)' : 'rgba(239,68,68,0.35)', transition: 'height 80ms ease, background 80ms ease' }} />
                                     );
                                   })}
                                 </div>
@@ -691,10 +713,10 @@ export default function Speaking() {
                 </GlowCard>
               )}
 
-              {/* Feedback actions (mobile) */}
+              {/* Feedback sits under the answer on every screen size, so it reads top to bottom. */}
               {phase === 'feedback' && (
                 <div style={{ marginTop: 14 }}>
-                  {isMobile && <FeedbackCard feedback={answerFeedback} isMobile />}
+                  <FeedbackCard feedback={answerFeedback} isMobile={isMobile} />
                   <button className="btn-primary" onClick={handleNext}
                     style={{ width: '100%', marginTop: 12, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, padding: '13px' }}>
                     {currentPart === 3 && questionIdx >= (questions?.part3?.length ?? 3) - 1
@@ -710,25 +732,6 @@ export default function Speaking() {
               )}
             </div>
 
-            {/* Desktop feedback panel */}
-            <AnimatePresence>
-              {!isMobile && phase === 'feedback' && answerFeedback && (
-                <div>
-                  <FeedbackCard feedback={answerFeedback} isMobile={false} />
-                  <button className="btn-primary" onClick={handleNext}
-                    style={{ width: '100%', marginTop: 10, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8 }}>
-                    {currentPart === 3 && questionIdx >= (questions?.part3?.length ?? 3) - 1
-                      ? 'See Overall Results'
-                      : currentPart === 2
-                      ? 'Continue to Part 3'
-                      : currentPart === 1 && questionIdx >= (questions?.part1?.length ?? 4) - 1
-                      ? 'Continue to Part 2'
-                      : 'Next Question'}
-                    <ChevronRight size={16} />
-                  </button>
-                </div>
-              )}
-            </AnimatePresence>
           </div>
         </motion.div>
       )}

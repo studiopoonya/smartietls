@@ -1,8 +1,8 @@
 import { useParams, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { CheckCircle, Lock, ChevronRight, Clock } from 'lucide-react';
+import { CheckCircle, Lock, ChevronRight, Clock, Compass, ArrowRight } from 'lucide-react';
 import { LOCK_MESSAGES, SKILLS } from '../../data/skills';
-import { useCurriculum } from '../../hooks/useCurriculum';
+import { useCurriculum, usePlacementStatus } from '../../hooks/useCurriculum';
 import { useIsMobile } from '../../hooks/useIsMobile';
 
 function LessonRow({ lesson, skill, number, colorHex, isMobile }) {
@@ -11,8 +11,8 @@ function LessonRow({ lesson, skill, number, colorHex, isMobile }) {
   const locked = lesson.status === 'locked';
 
   const row = (
-    <div style={{ display: 'flex', alignItems: 'center', gap: 14, padding: isMobile ? '12px 14px' : '14px 18px', background: isCurrent ? `${colorHex}08` : 'var(--bg-card)', border: `1px solid ${isDone ? `${colorHex}40` : isCurrent ? `${colorHex}30` : 'var(--border)'}`, borderRadius: 12, opacity: locked ? 0.55 : 1 }}>
-      <div style={{ width: 32, height: 32, borderRadius: '50%', flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', background: isDone ? `${colorHex}20` : 'var(--bg-elevated)', border: `2px solid ${isDone ? colorHex : isCurrent ? `${colorHex}60` : 'var(--border)'}` }}>
+    <div style={{ display: 'flex', alignItems: 'center', gap: 14, padding: isMobile ? '12px 14px' : '14px 18px', background: isCurrent ? `color-mix(in srgb, ${colorHex} 3%, transparent)` : 'var(--bg-card)', border: `1px solid ${isDone ? `color-mix(in srgb, ${colorHex} 25%, transparent)` : isCurrent ? `color-mix(in srgb, ${colorHex} 19%, transparent)` : 'var(--border)'}`, borderRadius: 12, opacity: locked ? 0.55 : 1 }}>
+      <div style={{ width: 32, height: 32, borderRadius: '50%', flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', background: isDone ? `color-mix(in srgb, ${colorHex} 13%, transparent)` : 'var(--bg-elevated)', border: `2px solid ${isDone ? colorHex : isCurrent ? `color-mix(in srgb, ${colorHex} 38%, transparent)` : 'var(--border)'}` }}>
         {isDone ? <CheckCircle size={16} style={{ color: colorHex }} /> : locked ? <Lock size={13} style={{ color: 'var(--text-muted)' }} /> : <span style={{ fontFamily: 'var(--font-score)', fontSize: 12, fontWeight: 700, color: colorHex }}>{number}</span>}
       </div>
       <div style={{ flex: 1, minWidth: 0 }}>
@@ -33,6 +33,7 @@ export default function CurriculumPage() {
   const { skill } = useParams();
   const isMobile = useIsMobile();
   const { data: snapshot, isLoading } = useCurriculum();
+  const placement = usePlacementStatus();
 
   const skillData = SKILLS[skill];
   if (!skillData) return <div style={{ padding: 40, color: 'var(--text-muted)' }}>Skill not found.</div>;
@@ -48,7 +49,7 @@ export default function CurriculumPage() {
     <div style={{ padding: isMobile ? '20px 16px' : '36px 40px', maxWidth: 760, margin: '0 auto' }}>
       <motion.div initial={{ opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }} style={{ marginBottom: 28 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginBottom: 16 }}>
-          <div style={{ width: 48, height: 48, borderRadius: 14, background: `${colorHex}20`, border: `1px solid ${colorHex}40`, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+          <div style={{ width: 48, height: 48, borderRadius: 14, background: `color-mix(in srgb, ${colorHex} 13%, transparent)`, border: `1px solid color-mix(in srgb, ${colorHex} 25%, transparent)`, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
             <Icon size={22} style={{ color: colorHex }} />
           </div>
           <div>
@@ -67,13 +68,32 @@ export default function CurriculumPage() {
         </div>
       </motion.div>
 
+      {skill !== 'foundation' && placement.loaded && !placement.complete && placement.nextLesson && (
+        <div role="note" style={{ display: 'flex', alignItems: 'center', gap: 14, flexWrap: 'wrap', padding: isMobile ? '16px' : '18px 20px', marginBottom: 24, borderRadius: 18, color: 'var(--on-accent)', background: 'var(--grad-primary)', boxShadow: 'var(--button-shadow)' }}>
+          <span style={{ width: 40, height: 40, borderRadius: 12, flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'rgba(255,255,255,0.2)' }}><Compass size={20} /></span>
+          <div style={{ flex: 1, minWidth: 200 }}>
+            <div style={{ fontSize: 16, fontWeight: 700, fontFamily: 'var(--font-display)', marginBottom: 2 }}>
+              {placement.done > 0 ? `Finish your placement test to unlock ${label}` : `Take the placement test first to unlock ${label}`}
+            </div>
+            <div style={{ fontSize: 13, opacity: 0.92, lineHeight: 1.5 }}>
+              {placement.done > 0
+                ? `${placement.done} of ${placement.total} tests done. About ${placement.minutesLeft} minutes left, and you can stop between tests.`
+                : `Four short tests (about ${placement.minutesLeft} minutes) show your starting level, so every lesson fits you. You can stop between tests.`}
+            </div>
+          </div>
+          <Link to={`/learn/foundation/lesson/${placement.nextLesson.slug}`} style={{ display: 'inline-flex', alignItems: 'center', gap: 6, padding: '10px 16px', borderRadius: 12, background: 'var(--on-accent)', color: 'var(--accent-primary)', fontWeight: 700, fontFamily: 'var(--font-display)', fontSize: 14, textDecoration: 'none', flexShrink: 0 }}>
+            {placement.done > 0 ? 'Continue' : 'Start'}: {placement.nextLesson.title.replace('Diagnostic: ', '')} <ArrowRight size={15} />
+          </Link>
+        </div>
+      )}
+
       {isLoading ? (
         [...Array(3)].map((_, i) => <div key={i} className="skeleton" style={{ height: 140, borderRadius: 14, marginBottom: 14 }} />)
       ) : modules.map(module => (
         <section key={module.slug} style={{ marginBottom: 26 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 4 }}>
             <h2 style={{ fontSize: 16, fontFamily: 'var(--font-display)' }}>{module.title}</h2>
-            {module.optional && <span style={{ fontSize: 12, fontWeight: 700, color: colorHex, background: `${colorHex}15`, padding: '1px 8px', borderRadius: 99 }}>Optional</span>}
+            {module.optional && <span style={{ fontSize: 12, fontWeight: 700, color: colorHex, background: `color-mix(in srgb, ${colorHex} 8%, transparent)`, padding: '1px 8px', borderRadius: 99 }}>Optional</span>}
             {module.status === 'completed' && <CheckCircle size={15} style={{ color: colorHex }} />}
             {module.status === 'locked' && <Lock size={13} style={{ color: 'var(--text-muted)' }} />}
           </div>

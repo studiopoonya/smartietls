@@ -58,7 +58,7 @@ class CurriculumController extends Controller
                 'evaluator'    => $d->evaluator,
                 'title'        => $d->title,
                 'instructions' => $d->instructions,
-                'payload'      => $d->payload,
+                'payload'      => $d->payloadFor($request->user()),
                 'passed'       => $passedDrillIds->has($d->id),
                 'lastScore'    => $latestAttempts[$d->id]->score ?? null,
             ]),

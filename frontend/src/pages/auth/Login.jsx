@@ -35,7 +35,7 @@ export default function Login() {
             <label style={{ display: 'block', fontSize: 13, fontWeight: 500, color: 'var(--text-secondary)', marginBottom: 8 }}>Email</label>
             <div style={{ position: 'relative' }}>
               <Mail size={16} style={{ position: 'absolute', left: 14, top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)' }} />
-              <input className="input-dark" type="email" placeholder="you@example.com" value={form.email}
+              <input className="input-dark" type="email" placeholder="Enter your email" value={form.email}
                 onChange={e => setForm(p => ({ ...p, email: e.target.value }))}
                 style={{ paddingLeft: 42 }} required />
             </div>
@@ -45,7 +45,7 @@ export default function Login() {
             <label style={{ display: 'block', fontSize: 13, fontWeight: 500, color: 'var(--text-secondary)', marginBottom: 8 }}>Password</label>
             <div style={{ position: 'relative' }}>
               <Lock size={16} style={{ position: 'absolute', left: 14, top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)' }} />
-              <input className="input-dark" type={showPass ? 'text' : 'password'} placeholder="••••••••" value={form.password}
+              <input className="input-dark" type={showPass ? 'text' : 'password'} placeholder="Enter your password" value={form.password}
                 onChange={e => setForm(p => ({ ...p, password: e.target.value }))}
                 style={{ paddingLeft: 42, paddingRight: 42 }} required />
               <button type="button" onClick={() => setShowPass(!showPass)}

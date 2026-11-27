@@ -15,7 +15,7 @@ export function Toast({ message, type = 'success', onClose }) {
 
   return (
     <motion.div initial={{ opacity: 0, y: 20, scale: 0.95 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 20, scale: 0.95 }}
-      style={{ display: 'flex', alignItems: 'center', gap: 12, background: 'var(--bg-elevated)', border: `1px solid ${colors[type]}40`, borderRadius: 12, padding: '14px 18px', boxShadow: `0 8px 32px rgba(0,0,0,0.4), 0 0 20px ${colors[type]}20`, maxWidth: 380, cursor: 'pointer' }}
+      style={{ display: 'flex', alignItems: 'center', gap: 12, background: 'var(--bg-elevated)', border: `1px solid color-mix(in srgb, ${colors[type]} 25%, transparent)`, borderRadius: 12, padding: '14px 18px', boxShadow: `0 8px 32px rgba(0,0,0,0.4), 0 0 20px color-mix(in srgb, ${colors[type]} 13%, transparent)`, maxWidth: 380, cursor: 'pointer' }}
       onClick={onClose}>
       <Icon size={18} style={{ color: colors[type], flexShrink: 0 }} />
       <span style={{ fontSize: 14, color: 'var(--text-primary)', flex: 1 }}>{message}</span>

@@ -7,7 +7,6 @@ import { getBandColor } from '../../lib/utils';
 import { useIsMobile } from '../../hooks/useIsMobile';
 import FeedbackLanguageToggle from '../../components/common/FeedbackLanguage';
 
-const PHASE_COLORS = ['#CF2873', '#6A35E8', '#AE5408', '#0A7A9E'];
 const emptyMinimums = Object.fromEntries(BASELINE_SKILLS.map(skill => [skill, null]));
 
 export function BaselineCard({ baseline }) {
@@ -63,7 +62,7 @@ export function BaselineCard({ baseline }) {
 function PhaseHeader({ phase, done }) {
   return (
     <div style={{ display: 'flex', gap: 12, marginBottom: 12 }}>
-      <div style={{ width: 40, height: 40, borderRadius: 14, flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'var(--font-score)', fontSize: 18, fontWeight: 700, color: 'white', background: done ? 'var(--accent-success)' : PHASE_COLORS[phase.number - 1], boxShadow: 'inset 0 -3px 0 rgba(0,0,0,0.2)' }}>
+      <div style={{ width: 40, height: 40, borderRadius: 14, flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'var(--font-score)', fontSize: 18, fontWeight: 700, color: 'var(--on-lime)', background: done ? 'var(--accent-success)' : 'var(--accent-lime)', boxShadow: 'none' }}>
         {done ? <CheckCircle size={19} /> : phase.number}
       </div>
       <div>
@@ -132,7 +131,7 @@ export default function LearningPath() {
           <ArrowRight size={16} />
         </Link>
       ) : next && (
-        <Link to={`/learn/${next.skill}/lesson/${next.slug}`} style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '14px 16px', borderRadius: 12, marginBottom: 14, textDecoration: 'none', color: 'white', background: 'linear-gradient(135deg, var(--accent-primary), var(--accent-glow))' }}>
+        <Link to={`/learn/${next.skill}/lesson/${next.slug}`} style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '14px 16px', borderRadius: 12, marginBottom: 14, textDecoration: 'none', color: 'var(--on-accent)', background: 'var(--grad-primary)' }}>
           <div style={{ flex: 1, minWidth: 0 }}>
             <div style={{ fontSize: 12, fontWeight: 600, opacity: 0.85 }}>CONTINUE · {next.moduleTitle}</div>
             <div style={{ fontSize: 15, fontWeight: 700, fontFamily: 'var(--font-display)' }}>{next.title}</div>

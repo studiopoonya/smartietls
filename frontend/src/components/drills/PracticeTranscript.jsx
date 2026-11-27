@@ -55,8 +55,8 @@ export default function PracticeTranscript({ transcript, colorHex = 'var(--accen
 
       {hasSpeechSynthesis && (
         <div className="chip-row" style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 12 }}>
-          <button type="button" data-compact onClick={() => (current !== null ? stop() : playFrom(0, true))} style={{ display: 'inline-flex', alignItems: 'center', gap: 6, padding: '7px 14px', borderRadius: 99, fontSize: 13, fontWeight: 700, cursor: 'pointer', border: 'none', background: colorHex, color: 'white' }}>
-            {current !== null ? <><Square size={12} fill="white" /> Stop</> : <><Play size={13} /> Play all</>}
+          <button type="button" data-compact onClick={() => (current !== null ? stop() : playFrom(0, true))} style={{ display: 'inline-flex', alignItems: 'center', gap: 6, padding: '7px 14px', borderRadius: 99, fontSize: 13, fontWeight: 700, cursor: 'pointer', border: 'none', background: 'var(--accent-lime)', color: 'var(--on-lime)' }}>
+            {current !== null ? <><Square size={12} fill="currentColor" /> Stop</> : <><Play size={13} /> Play all</>}
           </button>
           <span style={{ fontSize: 12, color: 'var(--text-muted)', marginLeft: 4 }}>Speed</span>
           {SPEEDS.map(speed => (
@@ -79,7 +79,7 @@ export default function PracticeTranscript({ transcript, colorHex = 'var(--accen
                 aria-label={`${playing ? 'Stop' : 'Play'} sentence ${i + 1}`}
                 style={{ width: '100%', display: 'flex', alignItems: 'flex-start', gap: 10, textAlign: 'left', padding: '8px 10px', borderRadius: 10, cursor: hasSpeechSynthesis ? 'pointer' : 'default', border: `1px solid ${playing ? colorHex : 'transparent'}`, background: playing ? `color-mix(in srgb, ${colorHex} 12%, transparent)` : 'var(--bg-elevated)' }}
               >
-                <span style={{ width: 24, height: 24, borderRadius: '50%', flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', background: playing ? colorHex : 'var(--bg-card)', color: playing ? 'white' : colorHex, border: `1px solid ${playing ? colorHex : 'var(--border)'}` }}>
+                <span style={{ width: 24, height: 24, borderRadius: '50%', flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', background: playing ? 'var(--accent-lime)' : 'var(--bg-card)', color: playing ? 'var(--on-lime)' : colorHex, border: `1px solid ${playing ? colorHex : 'var(--border)'}` }}>
                   {playing ? <Volume2 size={12} /> : <span style={{ fontFamily: 'var(--font-score)', fontSize: 11, fontWeight: 700 }}>{i + 1}</span>}
                 </span>
                 <span style={{ fontSize: 14, lineHeight: 1.6, color: 'var(--text-secondary)', filter: showText ? 'none' : 'blur(5px)', userSelect: showText ? 'auto' : 'none', transition: 'filter 0.2s' }}>

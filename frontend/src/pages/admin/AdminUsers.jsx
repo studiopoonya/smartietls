@@ -96,12 +96,12 @@ export default function AdminUsers() {
                 {users.map((u, i) => (
                   <motion.tr key={u.id} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: i * 0.03 }}
                     style={{ borderBottom: '1px solid var(--border)', cursor: 'pointer', transition: 'background 0.15s' }}
-                    onMouseEnter={e => e.currentTarget.style.background = 'rgba(124,58,237,0.04)'}
+                    onMouseEnter={e => e.currentTarget.style.background = 'color-mix(in srgb, var(--accent-primary) 4%, transparent)'}
                     onMouseLeave={e => e.currentTarget.style.background = 'transparent'}
                     onClick={() => navigate(`/admin/users/${u.id}`)}>
                     <td style={{ padding: '14px 12px' }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                        <div style={{ width: 32, height: 32, borderRadius: '50%', background: 'linear-gradient(135deg, var(--accent-primary), var(--accent-glow))', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 12, fontWeight: 700, color: 'white', flexShrink: 0 }}>
+                        <div style={{ width: 32, height: 32, borderRadius: '50%', background: 'var(--grad-primary)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 12, fontWeight: 700, color: 'var(--on-accent)', flexShrink: 0 }}>
                           {u.name?.charAt(0)?.toUpperCase()}
                         </div>
                         <div>
@@ -123,7 +123,7 @@ export default function AdminUsers() {
                     <td style={{ padding: '14px 12px', fontSize: 12, color: 'var(--text-muted)', whiteSpace: 'nowrap' }}>{formatDate(u.created_at)}</td>
                     <td style={{ padding: '14px 12px' }}>
                       {u.is_admin ? (
-                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: 12, fontWeight: 700, color: 'var(--accent-primary)', background: 'rgba(124,58,237,0.12)', border: '1px solid rgba(124,58,237,0.3)', borderRadius: 5, padding: '2px 7px' }}>
+                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: 12, fontWeight: 700, color: 'var(--accent-primary)', background: 'color-mix(in srgb, var(--accent-primary) 12%, transparent)', border: '1px solid color-mix(in srgb, var(--accent-primary) 30%, transparent)', borderRadius: 5, padding: '2px 7px' }}>
                           <ShieldCheck size={10} />ADMIN
                         </span>
                       ) : (

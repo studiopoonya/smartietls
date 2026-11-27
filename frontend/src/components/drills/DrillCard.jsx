@@ -14,9 +14,9 @@ function Questions({ questions, answers, setAnswers, colorHex, offset = 0 }) {
   ));
 }
 
-function PrimaryButton({ children, pending, pendingLabel = 'Checking…', colorHex, ...props }) {
+function PrimaryButton({ children, pending, pendingLabel = 'Checking…', colorHex: _colorHex, ...props }) {
   return (
-    <button type="button" disabled={pending} {...props} className="btn-chunky" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '11px 22px 13px', background: colorHex, color: 'white', fontSize: 15, cursor: pending ? 'wait' : 'pointer', opacity: pending ? 0.7 : 1 }}>
+    <button type="button" disabled={pending} {...props} className="btn-chunky" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '11px 22px 13px', background: 'var(--grad-primary)', color: 'var(--on-accent)', fontSize: 15, cursor: pending ? 'wait' : 'pointer', opacity: pending ? 0.7 : 1 }}>
       {pending && <Loader2 size={15} style={{ animation: 'spin 0.8s linear infinite' }} />}
       {pending ? pendingLabel : children}
       <style>{'@keyframes spin { to { transform: rotate(360deg); } }'}</style>
@@ -28,7 +28,7 @@ function Outcome({ result, colorHex }) {
   return (
     <>
       {result.lessonCompleted && (
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '10px 14px', borderRadius: 10, marginTop: 12, fontSize: 13, fontWeight: 600, color: colorHex, background: `${colorHex}14` }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '10px 14px', borderRadius: 10, marginTop: 12, fontSize: 13, fontWeight: 600, color: colorHex, background: `color-mix(in srgb, ${colorHex} 8%, transparent)` }}>
           <CheckCircle size={15} /> Lesson complete
         </div>
       )}
@@ -111,7 +111,7 @@ function TimedPassageDrill({ drill, colorHex }) {
     <div>
       <div style={{ position: 'sticky', top: 0, zIndex: 5, padding: '6px 0', background: 'var(--bg-card)', marginBottom: 8, display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
         <ClockBadge seconds={left} urgentAt={120} />
-        {content.band && <span title="Passages start near your placement level and get harder each time you pass" style={{ fontSize: 12, fontWeight: 700, color: colorHex, background: `${colorHex}14`, padding: '4px 10px', borderRadius: 99 }}>Level: Band {content.band}</span>}
+        {content.band && <span title="Passages start near your placement level and get harder each time you pass" style={{ fontSize: 12, fontWeight: 700, color: colorHex, background: `color-mix(in srgb, ${colorHex} 8%, transparent)`, padding: '4px 10px', borderRadius: 99 }}>Level: Band {content.band}</span>}
       </div>
       <Passage title={content.title} text={content.passage} />
       <Questions questions={content.questions} answers={answers} setAnswers={setAnswers} colorHex={colorHex} />
@@ -274,10 +274,10 @@ export default function DrillCard({ drill, colorHex }) {
   const Runner = RUNNERS[drill.type];
 
   return (
-    <section style={{ background: 'var(--bg-card)', border: `1px solid ${drill.passed ? `${colorHex}40` : 'var(--border)'}`, borderRadius: 14, padding: '18px 20px', marginBottom: 16 }}>
+    <section style={{ background: 'var(--bg-card)', border: `1px solid ${drill.passed ? `color-mix(in srgb, ${colorHex} 25%, transparent)` : 'var(--border)'}`, borderRadius: 14, padding: '18px 20px', marginBottom: 16 }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, marginBottom: 6 }}>
         <h3 style={{ fontSize: 15, fontFamily: 'var(--font-display)' }}>{drill.title}</h3>
-        {drill.passed && <span style={{ fontSize: 12, fontWeight: 600, color: colorHex, background: `${colorHex}15`, padding: '2px 8px', borderRadius: 99, flexShrink: 0 }}>Passed</span>}
+        {drill.passed && <span style={{ fontSize: 12, fontWeight: 600, color: colorHex, background: `color-mix(in srgb, ${colorHex} 8%, transparent)`, padding: '2px 8px', borderRadius: 99, flexShrink: 0 }}>Passed</span>}
       </div>
       <p style={{ fontSize: 13, color: 'var(--text-secondary)', lineHeight: 1.6, marginBottom: 14 }}>{drill.instructions}</p>
       <Runner drill={drill} colorHex={colorHex} />

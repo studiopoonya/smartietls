@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { CheckCircle, RotateCcw, XCircle } from 'lucide-react';
 
 const stripEnd = (sentence) => sentence.trim().replace(/[.!?]+$/, '');
@@ -16,7 +16,7 @@ function shuffle(words, seed) {
   return order;
 }
 
-function BuilderItem({ sentence, number, seed }) {
+function BuilderItem({ sentence, number, seed, onCorrect }) {
   const target = stripEnd(sentence);
   const tiles = useMemo(() => shuffle(target.split(/\s+/), seed), [target, seed]);
   const [picked, setPicked] = useState([]);
@@ -25,7 +25,11 @@ function BuilderItem({ sentence, number, seed }) {
   const done = picked.length === tiles.length;
 
   const reset = () => { setPicked([]); setStatus(null); };
-  const check = () => setStatus(answer === target ? 'correct' : 'wrong');
+  const check = () => {
+    const correct = answer === target;
+    setStatus(correct ? 'correct' : 'wrong');
+    if (correct) onCorrect?.();
+  };
 
   return (
     <div style={{ padding: '12px 14px', borderRadius: 12, background: 'var(--bg-elevated)', marginBottom: 10 }}>
@@ -70,6 +74,11 @@ function BuilderItem({ sentence, number, seed }) {
 }
 
 /** Word-order practice: a small step between reading a rule and writing freely, with no AI cost. */
-export default function SentenceBuilder({ sentences }) {
-  return sentences.map((sentence, i) => <BuilderItem key={sentence} sentence={sentence} number={i + 1} seed={i + sentence.length} />);
+export default function SentenceBuilder({ sentences, onAllCorrect }) {
+  const solved = useRef(new Set());
+  const markCorrect = (i) => {
+    solved.current.add(i);
+    if (solved.current.size === sentences.length) onAllCorrect?.();
+  };
+  return sentences.map((sentence, i) => <BuilderItem key={sentence} sentence={sentence} number={i + 1} seed={i + sentence.length} onCorrect={() => markCorrect(i)} />);
 }

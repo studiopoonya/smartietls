@@ -1,11 +1,11 @@
 import { NavLink } from 'react-router-dom';
-import { LayoutDashboard, PenLine, Mic2, Map, Menu } from 'lucide-react';
+import { LayoutDashboard, PenLine, Sprout, Map, Menu } from 'lucide-react';
 
 const mainItems = [
   { to: '/dashboard', icon: LayoutDashboard, label: 'Home' },
+  { to: '/foundation', icon: Sprout, label: 'Daily' },
   { to: '/learn', end: true, icon: Map, label: 'Path' },
   { to: '/learn/writing', icon: PenLine, label: 'Writing' },
-  { to: '/learn/speaking', icon: Mic2, label: 'Speaking' },
 ];
 
 export default function BottomNav({ onMenuOpen }) {
@@ -20,21 +20,17 @@ export default function BottomNav({ onMenuOpen }) {
       {mainItems.map(item => (
         <NavLink key={item.to} to={item.to} end={item.end} style={({ isActive }) => ({
           flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center',
-          justifyContent: 'center', gap: 4, padding: '10px 0 8px',
-          textDecoration: 'none', color: isActive ? 'var(--accent-glow)' : 'var(--text-muted)',
+          justifyContent: 'center', gap: 3, padding: '8px 0 7px',
+          textDecoration: 'none', color: isActive ? 'var(--text-primary)' : 'var(--text-muted)',
           fontSize: 12, fontWeight: 600, fontFamily: 'var(--font-display)',
           transition: 'color 0.2s',
           position: 'relative',
         })}>
           {({ isActive }) => (
             <>
-              {isActive && (
-                <span style={{
-                  position: 'absolute', top: 0, left: '50%', transform: 'translateX(-50%)',
-                  width: 32, height: 2, background: 'var(--accent-primary)', borderRadius: '0 0 2px 2px',
-                }} />
-              )}
-              <item.icon size={20} />
+              <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: 44, height: 26, borderRadius: 99, background: isActive ? 'var(--accent-lime)' : 'transparent', color: isActive ? 'var(--on-lime)' : 'currentColor', transition: 'background 0.2s' }}>
+                <item.icon size={19} />
+              </span>
               {item.label}
             </>
           )}
@@ -43,11 +39,11 @@ export default function BottomNav({ onMenuOpen }) {
       {/* More button */}
       <button onClick={onMenuOpen} style={{
         flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center',
-        justifyContent: 'center', gap: 4, padding: '10px 0 8px',
+        justifyContent: 'center', gap: 3, padding: '8px 0 7px',
         background: 'none', border: 'none', cursor: 'pointer',
         color: 'var(--text-muted)', fontSize: 12, fontWeight: 600, fontFamily: 'var(--font-display)',
       }}>
-        <Menu size={20} />
+        <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: 44, height: 26 }}><Menu size={19} /></span>
         More
       </button>
     </nav>

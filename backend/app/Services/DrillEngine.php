@@ -165,7 +165,8 @@ class DrillEngine
 
     public function submitAi(User $user, CurriculumDrill $drill, string $text, string $apiKey): array
     {
-        $payload = $drill->payload;
+        // The same prompt variant the learner was shown, so the answer is graded against the right task.
+        $payload = $drill->payloadFor($user);
         $mode = $drill->type === 'ai_speaking' ? 'spoken answer (voice-transcribed)' : 'written response';
         $task = $payload['task'] ?? $payload['question'] ?? '';
         $context = isset($payload['context']) ? "\nData given to the learner:\n{$payload['context']}" : '';

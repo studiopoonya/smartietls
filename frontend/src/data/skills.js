@@ -1,11 +1,11 @@
 import { BookOpen, Headphones, PenLine, Mic2, Compass } from 'lucide-react';
 
 export const SKILLS = {
-  foundation: { label: 'Foundation', colorHex: '#CF2873', icon: Compass, description: 'Find your baseline, then see what your score means.' },
-  reading: { label: 'Reading', colorHex: '#0A7F5C', icon: BookOpen, description: 'Speed and logic for academic passages.' },
-  listening: { label: 'Listening', colorHex: '#AE5408', icon: Headphones, description: 'Beat distractors and follow academic lectures.' },
-  writing: { label: 'Writing', colorHex: '#6A35E8', icon: PenLine, description: 'Build every response paragraph by paragraph.' },
-  speaking: { label: 'Speaking', colorHex: '#0A7A9E', icon: Mic2, description: 'Clear structure and spontaneous answers.' },
+  foundation: { label: 'Foundation', colorHex: 'var(--accent-primary)', icon: Compass, description: 'Find your baseline, then see what your score means.' },
+  reading: { label: 'Reading', colorHex: 'var(--accent-primary)', icon: BookOpen, description: 'Speed and logic for academic passages.' },
+  listening: { label: 'Listening', colorHex: 'var(--accent-primary)', icon: Headphones, description: 'Beat distractors and follow academic lectures.' },
+  writing: { label: 'Writing', colorHex: 'var(--accent-primary)', icon: PenLine, description: 'Build every response paragraph by paragraph.' },
+  speaking: { label: 'Speaking', colorHex: 'var(--accent-primary)', icon: Mic2, description: 'Clear structure and spontaneous answers.' },
 };
 
 export const LOCK_MESSAGES = {

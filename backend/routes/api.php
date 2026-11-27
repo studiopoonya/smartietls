@@ -4,6 +4,7 @@ use App\Http\Controllers\AI\AIListeningController;
 use App\Http\Controllers\CurriculumController;
 use App\Http\Controllers\ErrorBankController;
 use App\Http\Controllers\ExamController;
+use App\Http\Controllers\FoundationController;
 use App\Http\Controllers\GrammarController;
 use App\Http\Controllers\JournalController;
 use App\Http\Controllers\StudyPlanController;
@@ -65,6 +66,14 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/exam/{exam}/abandon', [ExamController::class, 'abandon']);
     Route::post('/exam/{exam}/finalize', [ExamController::class, 'finalize']);
 
+    // English Foundations: vocabulary packs with spaced repetition
+    Route::get('/foundation/packs', [FoundationController::class, 'packs']);
+    Route::get('/foundation/session', [FoundationController::class, 'session']);
+    Route::post('/foundation/answer', [FoundationController::class, 'answer']);
+    Route::get('/foundation/program', [FoundationController::class, 'program']);
+    Route::get('/foundation/program/session', [FoundationController::class, 'daySession']);
+    Route::post('/foundation/program/step', [FoundationController::class, 'completeStep']);
+
     // Grammar Lab
     Route::get('/grammar', [GrammarController::class, 'index']);
     Route::post('/grammar/check', [GrammarController::class, 'check']);
@@ -72,7 +81,9 @@ Route::middleware('auth:sanctum')->group(function () {
     // Open-access journal reader
     Route::middleware('throttle:40,1')->group(function () {
         Route::get('/journals', [JournalController::class, 'search']);
+        Route::get('/journals/library', [JournalController::class, 'library']);
         Route::get('/journals/{id}', [JournalController::class, 'show']);
+        Route::put('/journals/{id}/star', [JournalController::class, 'star']);
     });
 
     // Study plan

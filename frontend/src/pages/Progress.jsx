@@ -6,7 +6,7 @@ import { useProgress, useProgressChart } from '../hooks/useProgress';
 import { useIsMobile } from '../hooks/useIsMobile';
 import GlowCard from '../components/common/GlowCard';
 import BandScoreBar from '../components/common/BandScoreBar';
-import { getBandColor, getBandLabel } from '../lib/utils';
+import { getBandColor } from '../lib/utils';
 
 const MODULE_COLORS = { overall: '#6A35E8', writing: '#6A35E8', speaking: '#0A7A9E', reading: '#0A7F5C', listening: '#AE5408' };
 
@@ -39,7 +39,7 @@ export default function Progress() {
     </div>
   );
 
-  const { latest_snapshot, module_stats, total_sessions, streak_days } = progress ?? {};
+  const { latest_snapshot, module_stats, total_sessions, streak_days, lessons_completed, lessons_total } = progress ?? {};
 
   return (
     <div style={{ padding: pad, maxWidth: isMobile ? '100%' : 1100, margin: '0 auto' }}>
@@ -57,7 +57,7 @@ export default function Progress() {
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2,1fr)', gap: isMobile ? 10 : 16, marginBottom: 20 }}>
         {[
           { label: 'Overall Band', value: latest_snapshot?.overall_band ?? '—', color: getBandColor(latest_snapshot?.overall_band), mono: true, large: true },
-          { label: 'Band Level', value: getBandLabel(latest_snapshot?.overall_band), color: getBandColor(latest_snapshot?.overall_band) },
+          { label: 'Lessons Done', value: `${lessons_completed ?? 0}/${lessons_total ?? 0}`, color: 'var(--accent-primary)' },
           { label: 'Sessions', value: total_sessions ?? 0, color: 'var(--accent-secondary)' },
           { label: 'Day Streak', value: streak_days ?? 0, color: '#AE5408', icon: Flame },
         ].map((s, i) => (
@@ -77,7 +77,7 @@ export default function Progress() {
           <div style={{ display: 'flex', gap: 6 }}>
             {[7, 14, 30, 60].map(d => (
               <button key={d} onClick={() => setDays(d)}
-                style={{ padding: '4px 10px', borderRadius: 7, border: `1px solid ${days === d ? 'var(--accent-primary)' : 'var(--border)'}`, background: days === d ? 'rgba(124,58,237,0.15)' : 'transparent', color: days === d ? 'var(--accent-glow)' : 'var(--text-muted)', cursor: 'pointer', fontSize: 12, fontWeight: 600, transition: 'all 0.2s' }}>
+                style={{ padding: '4px 10px', borderRadius: 7, border: `1px solid ${days === d ? 'var(--accent-primary)' : 'var(--border)'}`, background: days === d ? 'color-mix(in srgb, var(--accent-primary) 15%, transparent)' : 'transparent', color: days === d ? 'var(--accent-glow)' : 'var(--text-muted)', cursor: 'pointer', fontSize: 12, fontWeight: 600, transition: 'all 0.2s' }}>
                 {d}d
               </button>
             ))}

@@ -1,84 +1,90 @@
 import { NavLink } from 'react-router-dom';
-import { LogOut, Flame, Target, Sun, Moon } from 'lucide-react';
+import { LogOut, Flame, Moon, Lock } from 'lucide-react';
+import PlacementNavItem from './PlacementNavItem';
+import { usePlacementStatus } from '../../hooks/useCurriculum';
 import { NAV_ITEMS } from './navItems';
 import { useAppStore } from '../../store/useAppStore';
 import { useLogout } from '../../hooks/useAuth';
 import logo from '../../assets/logo-removebg-preview.png';
 
+/** A small on/off switch in the lime accent, used for dark mode. */
+export function ThemeSwitch({ dark, onToggle }) {
+  return (
+    <button type="button" role="switch" aria-checked={dark} aria-label="Dark mode" onClick={onToggle} data-compact style={{ width: 40, height: 22, borderRadius: 99, border: 'none', padding: 0, cursor: 'pointer', position: 'relative', flexShrink: 0, background: dark ? 'var(--accent-lime)' : 'var(--track-empty)', transition: 'background 0.2s' }}>
+      <span style={{ position: 'absolute', top: 3, left: dark ? 21 : 3, width: 16, height: 16, borderRadius: '50%', background: dark ? 'var(--on-lime)' : 'white', boxShadow: '0 1px 3px rgba(0,0,0,0.25)', transition: 'left 0.2s' }} />
+    </button>
+  );
+}
 
 export default function Sidebar() {
   const user = useAppStore(s => s.user);
   const theme = useAppStore(s => s.theme);
   const toggleTheme = useAppStore(s => s.toggleTheme);
   const { mutate: logout } = useLogout();
+  const placement = usePlacementStatus();
 
   return (
     <aside style={{
-      width: 240, minHeight: '100vh', background: 'var(--bg-secondary)',
-      borderRight: '1px solid var(--border)', display: 'flex', flexDirection: 'column',
-      position: 'sticky', top: 0, height: '100vh', overflowY: 'auto'
+      width: 236, minHeight: '100vh', background: 'var(--bg-sidebar)', borderRight: '1px solid var(--border)',
+      display: 'flex', flexDirection: 'column', position: 'sticky', top: 0, height: '100vh', overflow: 'hidden',
     }}>
-      {/* Logo */}
-      <div style={{ padding: '20px 16px', borderBottom: '1px solid var(--border)' }}>
-        <img src={logo} alt="Smart IELTS" style={{ height: 40, objectFit: 'contain', display: 'block' }} />
-        <div style={{ fontSize: 11, color: 'var(--text-muted)', marginTop: 6, letterSpacing: '0.04em' }}>SMART WAY TO YOUR TARGET SCORE</div>
+      <div style={{ padding: '20px 18px 10px' }}>
+        <img src={logo} alt="Smart IELTS" style={{ height: 36, objectFit: 'contain', display: 'block' }} />
       </div>
 
-      {/* Nav */}
-      <nav style={{ flex: 1, padding: '12px 12px' }}>
+      <nav style={{ flex: 1, minHeight: 0, overflowY: 'auto', padding: '4px 12px 12px' }}>
         {NAV_ITEMS.map((item, i) => {
           if (item.isHeader) return (
-            <div key={i} style={{ padding: '16px 8px 6px', fontSize: 12, fontWeight: 600, color: 'var(--text-muted)', letterSpacing: '0.08em', fontFamily: 'var(--font-display)' }}>{item.label}</div>
+            <div key={i}>
+              <div style={{ padding: '16px 10px 6px', fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', letterSpacing: '0.08em' }}>{item.label}</div>
+              {item.label === 'LEARN' && <PlacementNavItem status={placement} />}
+            </div>
           );
+          const locked = item.needsPlacement && placement.loaded && !placement.complete;
           return (
             <NavLink key={item.to} to={item.to} end={item.end} style={({ isActive }) => ({
-              display: 'flex', alignItems: 'center', gap: 10, padding: '9px 12px', borderRadius: 10,
-              marginBottom: 2, textDecoration: 'none', fontSize: 14, fontWeight: 500,
+              display: 'flex', alignItems: 'center', gap: 10, padding: '8px 10px', borderRadius: 10,
+              marginBottom: 2, textDecoration: 'none', fontSize: 14, fontWeight: isActive ? 700 : 500,
               color: isActive ? 'var(--text-primary)' : 'var(--text-secondary)',
-              background: isActive ? 'linear-gradient(135deg, rgba(124,58,237,0.2), rgba(6,182,212,0.05))' : 'transparent',
-              borderLeft: isActive ? '2px solid var(--accent-primary)' : '2px solid transparent',
-              transition: 'all 0.2s ease',
+              background: isActive ? 'var(--bg-elevated)' : 'transparent',
+              boxShadow: isActive ? 'inset 0 0 0 1px var(--border)' : 'none',
+              transition: 'background 0.15s ease, color 0.15s ease',
             })}>
-              <item.icon size={16} />
-              {item.label}
+              {({ isActive }) => (
+                <>
+                  <item.icon size={16} style={{ color: isActive ? 'var(--accent-lime-text)' : 'currentColor', flexShrink: 0 }} />
+                  <span style={{ flex: 1 }}>{item.label}</span>
+                  {locked && <Lock size={12} aria-label="Locked until the placement test is done" style={{ color: 'var(--text-muted)' }} />}
+                </>
+              )}
             </NavLink>
           );
         })}
       </nav>
 
-      {/* User section */}
-      <div style={{ padding: '16px 16px', borderTop: '1px solid var(--border)' }}>
+      <div style={{ padding: '12px 12px 16px', borderTop: '1px solid var(--border)' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '8px 10px', marginBottom: 6, fontSize: 14, color: 'var(--text-secondary)' }}>
+          <Moon size={16} />
+          <span style={{ flex: 1 }}>Dark mode</span>
+          <ThemeSwitch dark={theme === 'dark'} onToggle={toggleTheme} />
+        </div>
         {user && (
-          <div style={{ marginBottom: 12, display: 'flex', alignItems: 'center', gap: 10 }}>
-            <div style={{ width: 32, height: 32, borderRadius: '50%', background: 'linear-gradient(135deg, var(--accent-primary), var(--accent-glow))', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 13, fontWeight: 700, color: 'white', flexShrink: 0 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: 10, borderRadius: 14, background: 'var(--bg-elevated)' }}>
+            <div style={{ width: 34, height: 34, borderRadius: '50%', background: 'var(--grad-primary)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 14, fontWeight: 800, color: 'var(--on-accent)', flexShrink: 0 }}>
               {user.name?.[0]?.toUpperCase()}
             </div>
-            <div style={{ overflow: 'hidden' }}>
-              <div style={{ fontSize: 13, fontWeight: 600, color: 'var(--text-primary)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{user.name}</div>
+            <div style={{ flex: 1, minWidth: 0 }}>
+              <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--text-primary)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{user.name}</div>
               <div style={{ fontSize: 12, color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: 4 }}>
-                <Flame size={11} style={{ color: '#AE5408' }} />
-                {user.streak_days ?? 0}d streak
-                <span style={{ marginLeft: 4, color: 'var(--accent-secondary)' }}>
-                  <Target size={11} />
-                </span>
-                Band {user.target_band ?? 7}
+                <Flame size={11} style={{ color: 'var(--accent-warning)' }} />
+                {user.streak_days ?? 0}d · Band {user.target_band ?? 7}
               </div>
             </div>
+            <button type="button" onClick={() => logout()} aria-label="Log out" title="Log out" data-compact style={{ width: 30, height: 30, borderRadius: 8, border: 'none', background: 'transparent', color: 'var(--text-muted)', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+              <LogOut size={15} />
+            </button>
           </div>
         )}
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 8 }}>
-          <button onClick={() => logout()} style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '8px 12px', borderRadius: 8, border: 'none', background: 'transparent', color: 'var(--text-muted)', cursor: 'pointer', fontSize: 13, transition: 'all 0.2s' }}
-            onMouseEnter={e => { e.currentTarget.style.background = 'rgba(239,68,68,0.1)'; e.currentTarget.style.color = 'var(--accent-danger)'; }}
-            onMouseLeave={e => { e.currentTarget.style.background = 'transparent'; e.currentTarget.style.color = 'var(--text-muted)'; }}>
-            <LogOut size={14} /> Log out
-          </button>
-          <button onClick={toggleTheme} title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-            style={{ width: 32, height: 32, borderRadius: 8, border: '1px solid var(--border)', background: 'var(--bg-elevated)', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', color: 'var(--text-secondary)', flexShrink: 0, transition: 'all 0.2s' }}
-            onMouseEnter={e => { e.currentTarget.style.borderColor = 'var(--accent-primary)'; e.currentTarget.style.color = 'var(--accent-primary)'; }}
-            onMouseLeave={e => { e.currentTarget.style.borderColor = 'var(--border)'; e.currentTarget.style.color = 'var(--text-secondary)'; }}>
-            {theme === 'dark' ? <Sun size={14} /> : <Moon size={14} />}
-          </button>
-        </div>
       </div>
     </aside>
   );

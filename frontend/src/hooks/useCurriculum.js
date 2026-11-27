@@ -17,6 +17,30 @@ export function useCurriculum() {
   });
 }
 
+const PLACEMENT_MODULE = 'foundation_diagnostic';
+
+/**
+ * Where the learner stands on the placement test, which unlocks the four skill tracks.
+ * nextLesson is the next test to take, so menus and banners can link straight to it.
+ */
+export function usePlacementStatus() {
+  const { data } = useCurriculum();
+  if (!data) return { loaded: false, complete: true, done: 0, total: 0, nextLesson: null };
+
+  const lessons = data.modules.find(m => m.slug === PLACEMENT_MODULE)?.lessons ?? [];
+  const done = lessons.filter(l => l.status === 'completed').length;
+  const next = lessons.find(l => l.status !== 'completed') ?? null;
+
+  return {
+    loaded: true,
+    complete: !!data.gates.placementComplete,
+    done,
+    total: lessons.length,
+    nextLesson: next,
+    minutesLeft: lessons.filter(l => l.status !== 'completed').reduce((sum, l) => sum + (l.duration ?? 0), 0),
+  };
+}
+
 export function useLesson(slug) {
   return useQuery({
     queryKey: ['lesson', slug],

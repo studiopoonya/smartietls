@@ -113,7 +113,7 @@ function Weaknesses({ groups, setsLeft }) {
 
       <div className="chip-row" role="tablist" aria-label="Filter by skill" style={{ display: 'flex', gap: 6, marginBottom: 12 }}>
         {['all', ...BASELINE_SKILLS].map(value => (
-          <button key={value} type="button" role="tab" aria-selected={filter === value} data-compact onClick={() => setFilter(value)} style={{ padding: '6px 13px', borderRadius: 99, fontSize: 13, fontWeight: 700, cursor: 'pointer', border: `1px solid ${filter === value ? 'var(--accent-primary)' : 'var(--border)'}`, background: filter === value ? 'var(--accent-primary)' : 'var(--bg-card)', color: filter === value ? 'white' : 'var(--text-secondary)' }}>
+          <button key={value} type="button" role="tab" aria-selected={filter === value} data-compact onClick={() => setFilter(value)} style={{ padding: '6px 13px', borderRadius: 99, fontSize: 13, fontWeight: 700, cursor: 'pointer', border: `1px solid ${filter === value ? 'var(--accent-primary)' : 'var(--border)'}`, background: filter === value ? 'var(--accent-lime)' : 'var(--bg-card)', color: filter === value ? 'var(--on-accent)' : 'var(--text-secondary)' }}>
             {value === 'all' ? 'All' : SKILLS[value].label}
           </button>
         ))}

@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { ArrowLeft, BookOpenText, ExternalLink, Minus, Plus, Search } from 'lucide-react';
-import { useJournalArticle } from '../hooks/useJournals';
+import { useQueryClient } from '@tanstack/react-query';
+import { patchArticle, useJournalArticle } from '../hooks/useJournals';
+import StarButton from '../components/common/StarButton';
 import { useIsMobile } from '../hooks/useIsMobile';
 
 const SIZES = [14, 15, 16, 18, 20];
@@ -48,6 +50,15 @@ export default function JournalReader() {
   const isMobile = useIsMobile();
   const navigate = useNavigate();
   const { data: article, isLoading, isError, error, refetch } = useJournalArticle(id);
+  const queryClient = useQueryClient();
+  const loadedId = article?.id;
+
+  // Opening the article put it in the reading history, so the lists and "Read" labels catch up.
+  useEffect(() => {
+    if (!loadedId) return;
+    queryClient.invalidateQueries({ queryKey: ['journal-library'] });
+    patchArticle(queryClient, loadedId, { read: true });
+  }, [loadedId, queryClient]);
   const [size, setSize] = useState(readSize);
   const articleRef = useRef(null);
   const selected = useSelectedWords(articleRef);
@@ -100,7 +111,10 @@ export default function JournalReader() {
         <div style={{ fontSize: 12, fontWeight: 700, color: 'var(--accent-secondary)', marginBottom: 6 }}>{[article.journal, article.year].filter(Boolean).join(' · ')}</div>
         <h1 style={{ fontSize: isMobile ? 21 : 26, lineHeight: 1.3, fontFamily: 'var(--font-display)', marginBottom: 6 }}>{article.title}</h1>
         {article.authors && <div style={{ fontSize: 13, color: 'var(--text-secondary)' }}>{article.authors}</div>}
-        <div style={{ fontSize: 12, color: 'var(--text-muted)', marginTop: 4 }}>About {minutes} min read</div>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap', marginTop: 8 }}>
+          <span style={{ fontSize: 12, color: 'var(--text-muted)' }}>About {minutes} min read</span>
+          <StarButton article={article} size="button" />
+        </div>
       </header>
 
       <div style={{ position: 'sticky', top: isMobile ? 66 : 0, zIndex: 5, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, padding: '8px 0', marginBottom: 12, background: 'var(--header-bg)', borderBottom: '1px solid var(--border)' }}>
@@ -115,7 +129,7 @@ export default function JournalReader() {
           onMouseDown={e => e.preventDefault()}
           disabled={!selected}
           onClick={() => navigate(`/vocabulary?word=${encodeURIComponent(selected)}`)}
-          style={{ display: 'inline-flex', alignItems: 'center', gap: 6, padding: '7px 14px', borderRadius: 99, fontSize: 13, fontWeight: 700, border: 'none', cursor: selected ? 'pointer' : 'default', background: selected ? 'var(--accent-primary)' : 'var(--bg-elevated)', color: selected ? 'white' : 'var(--text-muted)', maxWidth: isMobile ? 210 : 320, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}
+          style={{ display: 'inline-flex', alignItems: 'center', gap: 6, padding: '7px 14px', borderRadius: 99, fontSize: 13, fontWeight: 700, border: 'none', cursor: selected ? 'pointer' : 'default', background: selected ? 'var(--accent-lime)' : 'var(--bg-elevated)', color: selected ? 'var(--on-accent)' : 'var(--text-muted)', maxWidth: isMobile ? 210 : 320, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}
         >
           <Search size={13} style={{ flexShrink: 0 }} /> {selected ? `Look up “${selected}”` : 'Select a word to look it up'}
         </button>

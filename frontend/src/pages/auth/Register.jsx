@@ -44,8 +44,8 @@ export default function Register() {
         )}
 
         <form onSubmit={handleSubmit}>
-          {field('name', 'Full name', 'text', <User size={16} />, 'Your name')}
-          {field('email', 'Email', 'email', <Mail size={16} />, 'you@example.com')}
+          {field('name', 'Full name', 'text', <User size={16} />, 'Enter your name')}
+          {field('email', 'Email', 'email', <Mail size={16} />, 'Enter your email')}
 
           <div style={{ marginBottom: 16 }}>
             <label style={{ display: 'block', fontSize: 13, fontWeight: 500, color: 'var(--text-secondary)', marginBottom: 8 }}>Password</label>

@@ -325,9 +325,9 @@ export default function Scholarships() {
               style={{
                 padding: '5px 12px', borderRadius: 20, fontSize: 12, fontWeight: 600,
                 fontFamily: 'var(--font-display)', cursor: 'pointer',
-                background: level === l.id ? 'rgba(6,182,212,0.15)' : 'transparent',
+                background: level === l.id ? 'color-mix(in srgb, var(--accent-primary) 15%, transparent)' : 'transparent',
                 color: level === l.id ? 'var(--accent-secondary)' : 'var(--text-muted)',
-                border: `1px solid ${level === l.id ? 'rgba(6,182,212,0.4)' : 'var(--border)'}`,
+                border: `1px solid ${level === l.id ? 'color-mix(in srgb, var(--accent-primary) 40%, transparent)' : 'var(--border)'}`,
                 transition: 'all 0.2s',
               }}>
               {l.label}
@@ -374,7 +374,7 @@ function ScholarshipCard({ s, isMobile }) {
               <span style={{
                 fontSize: 12, padding: '2px 8px', borderRadius: 10, fontWeight: 700,
                 background: isFull ? 'rgba(16,185,129,0.15)' : 'rgba(245,158,11,0.15)',
-                color: isFull ? 'var(--accent-success)' : '#AE5408',
+                color: isFull ? 'var(--accent-success)' : 'var(--accent-warning)',
                 border: `1px solid ${isFull ? 'rgba(16,185,129,0.3)' : 'rgba(245,158,11,0.3)'}`,
               }}>
                 {isFull ? 'Full Funding' : 'Partial'}
@@ -408,8 +408,8 @@ function ScholarshipCard({ s, isMobile }) {
             {/* Deadline note */}
             {s.deadlineNote && (
               <div style={{ display: 'flex', alignItems: 'flex-start', gap: 8, marginBottom: 14, padding: '8px 12px', borderRadius: 8, background: 'rgba(245,158,11,0.06)', border: '1px solid rgba(245,158,11,0.2)' }}>
-                <Calendar size={12} style={{ color: '#AE5408', flexShrink: 0, marginTop: 2 }} />
-                <p style={{ fontSize: 12, color: '#AE5408', margin: 0, lineHeight: 1.6 }}>{s.deadlineNote}</p>
+                <Calendar size={12} style={{ color: 'var(--accent-warning)', flexShrink: 0, marginTop: 2 }} />
+                <p style={{ fontSize: 12, color: 'var(--accent-warning)', margin: 0, lineHeight: 1.6 }}>{s.deadlineNote}</p>
               </div>
             )}
 
@@ -419,7 +419,7 @@ function ScholarshipCard({ s, isMobile }) {
                 <div style={{ fontSize: 12, color: 'var(--accent-success)', fontWeight: 600, marginBottom: 2, textTransform: 'uppercase' }}>Amount</div>
                 <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--text-primary)', fontFamily: 'var(--font-score)' }}>{s.amount}</div>
               </div>
-              <div style={{ padding: '8px 14px', borderRadius: 8, background: 'rgba(124,58,237,0.08)', border: '1px solid rgba(124,58,237,0.2)' }}>
+              <div style={{ padding: '8px 14px', borderRadius: 8, background: 'color-mix(in srgb, var(--accent-primary) 8%, transparent)', border: '1px solid color-mix(in srgb, var(--accent-primary) 20%, transparent)' }}>
                 <div style={{ fontSize: 12, color: 'var(--accent-primary)', fontWeight: 600, marginBottom: 2, textTransform: 'uppercase' }}>IELTS Min.</div>
                 <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--text-primary)', fontFamily: 'var(--font-score)' }}>{s.ielts}+</div>
               </div>
@@ -434,7 +434,7 @@ function ScholarshipCard({ s, isMobile }) {
 
             {/* Link */}
             <a href={s.url} target="_blank" rel="noopener noreferrer"
-              style={{ display: 'inline-flex', alignItems: 'center', gap: 7, padding: '9px 16px', borderRadius: 9, background: 'var(--accent-primary)', color: '#fff', textDecoration: 'none', fontSize: 13, fontWeight: 600, fontFamily: 'var(--font-display)' }}>
+              style={{ display: 'inline-flex', alignItems: 'center', gap: 7, padding: '9px 16px', borderRadius: 9, background: 'var(--grad-primary)', color: 'var(--on-accent)', textDecoration: 'none', fontSize: 13, fontWeight: 600, fontFamily: 'var(--font-display)' }}>
               <ExternalLink size={13} /> Visit Official Website
             </a>
           </motion.div>

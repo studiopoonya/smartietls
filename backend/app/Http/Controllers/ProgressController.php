@@ -2,17 +2,31 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\DrillAttempt;
+use App\Services\CurriculumProgress;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
 class ProgressController extends Controller
 {
+    public function __construct(private CurriculumProgress $progress) {}
+
     public function index(Request $request): JsonResponse
     {
         $user = $request->user();
 
         $snapshots = $user->progressSnapshots()->latest()->limit(30)->get();
-        $latest = $snapshots->first();
+        $latest = $snapshots->first() ?? $this->progress->diagnosticSnapshot($user);
+
+        // Work done in the curriculum counts too, not only free-practice sessions.
+        $drillsBySkill = DrillAttempt::where('drill_attempts.user_id', $user->id)
+            ->whereNotNull('submitted_at')
+            ->join('curriculum_drills', 'curriculum_drills.id', '=', 'drill_attempts.drill_id')
+            ->join('curriculum_lessons', 'curriculum_lessons.id', '=', 'curriculum_drills.lesson_id')
+            ->join('curriculum_modules', 'curriculum_modules.id', '=', 'curriculum_lessons.module_id')
+            ->selectRaw('curriculum_modules.skill as skill, count(*) as total')
+            ->groupBy('curriculum_modules.skill')
+            ->pluck('total', 'skill');
 
         $moduleStats = [];
         foreach (['writing', 'speaking', 'reading', 'listening'] as $module) {
@@ -23,10 +37,11 @@ class ProgressController extends Controller
                 ->get(['band_score', 'created_at']);
 
             $moduleStats[$module] = [
-                'sessions' => $sessions->count(),
-                'latest_band' => $sessions->last()?->band_score,
-                'avg_band' => $sessions->count() ? round($sessions->avg('band_score'), 1) : null,
-                'history' => $sessions->map(fn($s) => [
+                'sessions'    => $sessions->count() + (int) ($drillsBySkill[$module] ?? 0),
+                // Without free-practice scores, the latest band from the course (diagnostic, exam) is shown.
+                'latest_band' => $sessions->last()?->band_score ?? $latest?->{$module . '_band'},
+                'avg_band'    => $sessions->count() ? round($sessions->avg('band_score'), 1) : null,
+                'history'     => $sessions->map(fn ($s) => [
                     'band' => $s->band_score,
                     'date' => $s->created_at->format('Y-m-d'),
                 ]),
@@ -34,10 +49,12 @@ class ProgressController extends Controller
         }
 
         return response()->json([
-            'latest_snapshot' => $latest,
-            'module_stats' => $moduleStats,
-            'total_sessions' => $user->learningSessions()->count(),
-            'streak_days' => $user->streak_days,
+            'latest_snapshot'   => $latest,
+            'module_stats'      => $moduleStats,
+            'total_sessions'    => $this->progress->practiceSessionCount($user),
+            'streak_days'       => $user->streak_days,
+            'lessons_completed' => $this->progress->completedLessons($user),
+            'lessons_total'     => $this->progress->totalLessons(),
         ]);
     }
 

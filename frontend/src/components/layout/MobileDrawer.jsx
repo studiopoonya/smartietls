@@ -1,6 +1,8 @@
 import { NavLink } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, LogOut, Settings } from 'lucide-react';
+import { X, LogOut, Settings, Lock } from 'lucide-react';
+import PlacementNavItem from './PlacementNavItem';
+import { usePlacementStatus } from '../../hooks/useCurriculum';
 import { NAV_ITEMS } from './navItems';
 import { useAppStore } from '../../store/useAppStore';
 import { useLogout } from '../../hooks/useAuth';
@@ -15,6 +17,7 @@ const navItems = [
 export default function MobileDrawer({ open, onClose }) {
   const user = useAppStore(s => s.user);
   const { mutate: logout } = useLogout();
+  const placement = usePlacementStatus();
 
   return (
     <AnimatePresence>
@@ -47,7 +50,7 @@ export default function MobileDrawer({ open, onClose }) {
             {/* User pill */}
             {user && (
               <div style={{ margin: '12px 12px 4px', padding: '12px', background: 'var(--bg-elevated)', borderRadius: 12, border: '1px solid var(--border)', display: 'flex', alignItems: 'center', gap: 10 }}>
-                <div style={{ width: 36, height: 36, borderRadius: '50%', background: 'linear-gradient(135deg, var(--accent-primary), var(--accent-glow))', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 14, fontWeight: 700, color: 'white', flexShrink: 0 }}>
+                <div style={{ width: 36, height: 36, borderRadius: '50%', background: 'var(--grad-primary)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 14, fontWeight: 700, color: 'var(--on-accent)', flexShrink: 0 }}>
                   {user.name?.[0]?.toUpperCase()}
                 </div>
                 <div style={{ overflow: 'hidden' }}>
@@ -61,18 +64,27 @@ export default function MobileDrawer({ open, onClose }) {
             <nav style={{ flex: 1, padding: '8px 12px' }}>
               {navItems.filter(item => !item.adminOnly || user?.is_admin).map((item, i) => {
                 if (item.isHeader) return (
-                  <div key={i} style={{ padding: '16px 8px 6px', fontSize: 12, fontWeight: 600, color: 'var(--text-muted)', letterSpacing: '0.08em', fontFamily: 'var(--font-display)' }}>{item.label}</div>
+                  <div key={i}>
+                    <div style={{ padding: '16px 8px 6px', fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', letterSpacing: '0.08em' }}>{item.label}</div>
+                    {item.label === 'LEARN' && <PlacementNavItem status={placement} onNavigate={onClose} large />}
+                  </div>
                 );
+                const locked = item.needsPlacement && placement.loaded && !placement.complete;
                 return (
                   <NavLink key={item.to} to={item.to} end={item.end} onClick={onClose} style={({ isActive }) => ({
                     display: 'flex', alignItems: 'center', gap: 12, padding: '11px 12px', borderRadius: 10,
-                    marginBottom: 2, textDecoration: 'none', fontSize: 15, fontWeight: 500,
+                    marginBottom: 2, textDecoration: 'none', fontSize: 15, fontWeight: isActive ? 700 : 500,
                     color: isActive ? 'var(--text-primary)' : 'var(--text-secondary)',
-                    background: isActive ? 'linear-gradient(135deg, rgba(124,58,237,0.2), rgba(6,182,212,0.05))' : 'transparent',
-                    borderLeft: isActive ? '2px solid var(--accent-primary)' : '2px solid transparent',
+                    background: isActive ? 'var(--bg-elevated)' : 'transparent',
+                    boxShadow: isActive ? 'inset 0 0 0 1px var(--border)' : 'none',
                   })}>
-                    <item.icon size={18} />
-                    {item.label}
+                    {({ isActive }) => (
+                      <>
+                        <item.icon size={18} style={{ color: isActive ? 'var(--accent-lime-text)' : 'currentColor' }} />
+                        <span style={{ flex: 1 }}>{item.label}</span>
+                        {locked && <Lock size={13} aria-label="Locked until the placement test is done" style={{ color: 'var(--text-muted)' }} />}
+                      </>
+                    )}
                   </NavLink>
                 );
               })}

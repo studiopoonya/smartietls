@@ -26,7 +26,7 @@ const PLANS = [
     subtitle: 'Balanced',
     description: 'Steady progress with manageable daily targets.',
     lessonsPerDay: '1 lesson/day',
-    color: '#6A35E8',
+    color: 'var(--accent-primary)',
     emoji: '🎯',
     recommended: true,
   },
@@ -36,7 +36,7 @@ const PLANS = [
     subtitle: 'Relaxed',
     description: 'Deep learning with plenty of practice time.',
     lessonsPerDay: '1 lesson every 2 days',
-    color: '#0A7F5C',
+    color: 'var(--accent-primary)',
     emoji: '🌱',
   },
 ];
@@ -72,7 +72,7 @@ export default function Onboarding() {
   return (
     <div style={{ minHeight: '100vh', background: 'transparent', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '24px 20px' }}>
       {/* Ambient bg */}
-      <div style={{ position: 'fixed', inset: 0, pointerEvents: 'none', zIndex: 0, background: 'radial-gradient(ellipse 80% 50% at 50% -20%, rgba(124,58,237,0.15) 0%, transparent 60%)' }} />
+      <div style={{ position: 'fixed', inset: 0, pointerEvents: 'none', zIndex: 0, background: 'radial-gradient(ellipse 80% 50% at 50% -20%, color-mix(in srgb, var(--accent-primary) 15%, transparent) 0%, transparent 60%)' }} />
 
       <div style={{ position: 'relative', zIndex: 1, width: '100%', maxWidth: 520 }}>
         {/* Logo */}
@@ -88,7 +88,7 @@ export default function Onboarding() {
                 width: 28, height: 28, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center',
                 background: step >= s ? 'var(--accent-primary)' : 'var(--bg-elevated)',
                 border: `2px solid ${step >= s ? 'var(--accent-primary)' : 'var(--border)'}`,
-                fontSize: 12, fontWeight: 700, color: step >= s ? 'white' : 'var(--text-muted)',
+                fontSize: 12, fontWeight: 700, color: step >= s ? 'var(--on-accent)' : 'var(--text-muted)',
                 transition: 'all 0.3s',
               }}>
                 {step > s ? <CheckCircle size={14} /> : s}
@@ -117,12 +117,12 @@ export default function Onboarding() {
                     <button key={plan.weeks} onClick={() => setSelectedWeeks(plan.weeks)}
                       style={{
                         width: '100%', padding: '16px 18px', borderRadius: 14, cursor: 'pointer', textAlign: 'left',
-                        background: selectedWeeks === plan.weeks ? `${plan.color}10` : 'var(--bg-elevated)',
+                        background: selectedWeeks === plan.weeks ? `color-mix(in srgb, ${plan.color} 6%, transparent)` : 'var(--bg-elevated)',
                         border: `2px solid ${selectedWeeks === plan.weeks ? plan.color : 'var(--border)'}`,
                         transition: 'all 0.2s', position: 'relative',
                       }}>
                       {plan.recommended && (
-                        <span style={{ position: 'absolute', top: -10, right: 14, fontSize: 12, fontWeight: 700, background: plan.color, color: 'white', padding: '2px 10px', borderRadius: 99 }}>
+                        <span style={{ position: 'absolute', top: -10, right: 14, fontSize: 12, fontWeight: 700, background: 'var(--accent-lime)', color: 'var(--on-lime)', padding: '2px 10px', borderRadius: 99 }}>
                           RECOMMENDED
                         </span>
                       )}
@@ -138,7 +138,7 @@ export default function Onboarding() {
                             </span>
                           </div>
                           <p style={{ margin: 0, fontSize: 12, color: 'var(--text-secondary)', lineHeight: 1.5 }}>{plan.description}</p>
-                          <span style={{ display: 'inline-block', marginTop: 6, fontSize: 12, fontWeight: 700, color: plan.color, background: `${plan.color}15`, padding: '3px 8px', borderRadius: 8 }}>
+                          <span style={{ display: 'inline-block', marginTop: 6, fontSize: 12, fontWeight: 700, color: plan.color, background: `color-mix(in srgb, ${plan.color} 8%, transparent)`, padding: '3px 8px', borderRadius: 8 }}>
                             {plan.lessonsPerDay}
                           </span>
                         </div>
@@ -152,7 +152,7 @@ export default function Onboarding() {
                   <div style={{ fontSize: 12, color: 'var(--text-muted)', marginBottom: 10 }}>The overall IELTS score your programme requires. You can change it later.</div>
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
                     {TARGET_BANDS.map(band => (
-                      <button key={band} type="button" aria-pressed={targetBand === band} onClick={() => setTargetBand(band)} style={{ padding: '7px 11px', borderRadius: 8, cursor: 'pointer', fontFamily: 'var(--font-score)', fontSize: 13, fontWeight: 700, color: targetBand === band ? 'var(--accent-glow)' : 'var(--text-secondary)', background: targetBand === band ? 'rgba(124,58,237,0.2)' : 'var(--bg-elevated)', border: `1px solid ${targetBand === band ? 'var(--accent-primary)' : 'var(--border)'}` }}>
+                      <button key={band} type="button" aria-pressed={targetBand === band} onClick={() => setTargetBand(band)} style={{ padding: '7px 11px', borderRadius: 8, cursor: 'pointer', fontFamily: 'var(--font-score)', fontSize: 13, fontWeight: 700, color: targetBand === band ? 'var(--accent-glow)' : 'var(--text-secondary)', background: targetBand === band ? 'color-mix(in srgb, var(--accent-primary) 20%, transparent)' : 'var(--bg-elevated)', border: `1px solid ${targetBand === band ? 'var(--accent-primary)' : 'var(--border)'}` }}>
                         {band.toFixed(1)}
                       </button>
                     ))}
@@ -181,7 +181,7 @@ export default function Onboarding() {
                 </div>
 
                 {/* Summary card */}
-                <div style={{ background: 'rgba(124,58,237,0.08)', border: '1px solid rgba(124,58,237,0.2)', borderRadius: 12, padding: '14px 16px', marginBottom: 22, display: 'flex', alignItems: 'center', gap: 12 }}>
+                <div style={{ background: 'color-mix(in srgb, var(--accent-primary) 8%, transparent)', border: '1px solid color-mix(in srgb, var(--accent-primary) 20%, transparent)', borderRadius: 12, padding: '14px 16px', marginBottom: 22, display: 'flex', alignItems: 'center', gap: 12 }}>
                   <CheckCircle size={16} style={{ color: 'var(--accent-primary)', flexShrink: 0 }} />
                   <div>
                     <div style={{ fontSize: 13, fontWeight: 600, color: 'var(--text-primary)' }}>

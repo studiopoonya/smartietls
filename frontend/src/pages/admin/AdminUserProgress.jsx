@@ -96,7 +96,7 @@ export default function AdminUserProgress() {
           <div style={{ display: 'flex', gap: 6 }}>
             {[7, 14, 30, 60].map(d => (
               <button key={d} onClick={() => setDays(d)}
-                style={{ padding: '4px 10px', borderRadius: 7, border: `1px solid ${days === d ? 'var(--accent-primary)' : 'var(--border)'}`, background: days === d ? 'rgba(124,58,237,0.15)' : 'transparent', color: days === d ? 'var(--accent-glow)' : 'var(--text-muted)', cursor: 'pointer', fontSize: 12, fontWeight: 600, transition: 'all 0.2s' }}>
+                style={{ padding: '4px 10px', borderRadius: 7, border: `1px solid ${days === d ? 'var(--accent-primary)' : 'var(--border)'}`, background: days === d ? 'color-mix(in srgb, var(--accent-primary) 15%, transparent)' : 'transparent', color: days === d ? 'var(--accent-glow)' : 'var(--text-muted)', cursor: 'pointer', fontSize: 12, fontWeight: 600, transition: 'all 0.2s' }}>
                 {d}d
               </button>
             ))}
@@ -146,7 +146,7 @@ export default function AdminUserProgress() {
         <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
           {MODULE_FILTERS.map(m => (
             <button key={m} onClick={() => { setModule(m); setPage(1); }}
-              style={{ padding: '5px 11px', borderRadius: 7, border: `1px solid ${module === m ? 'var(--accent-primary)' : 'var(--border)'}`, background: module === m ? 'rgba(124,58,237,0.15)' : 'transparent', color: module === m ? 'var(--accent-glow)' : 'var(--text-muted)', cursor: 'pointer', fontSize: 12, fontWeight: 600, textTransform: 'capitalize' }}>
+              style={{ padding: '5px 11px', borderRadius: 7, border: `1px solid ${module === m ? 'var(--accent-primary)' : 'var(--border)'}`, background: module === m ? 'color-mix(in srgb, var(--accent-primary) 15%, transparent)' : 'transparent', color: module === m ? 'var(--accent-glow)' : 'var(--text-muted)', cursor: 'pointer', fontSize: 12, fontWeight: 600, textTransform: 'capitalize' }}>
               {m.replace('_', ' ')}
             </button>
           ))}

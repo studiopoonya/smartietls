@@ -301,7 +301,7 @@ export default function Writing() {
               <motion.div
                 animate={{ width: `${pct}%` }}
                 transition={{ duration: 0.4, ease: 'easeOut' }}
-                style={{ height: '100%', background: 'linear-gradient(90deg, var(--accent-primary), #0A7A9E)', borderRadius: 3 }}
+                style={{ height: '100%', background: 'var(--accent-primary)', borderRadius: 3 }}
               />
             </div>
 
@@ -310,14 +310,14 @@ export default function Writing() {
               {steps.map((s, i) => (
                 <div key={i} style={{
                   flex: 1, padding: '10px 6px', borderRadius: 10,
-                  background: taskDone[i] ? 'rgba(16,185,129,0.12)' : 'rgba(124,58,237,0.08)',
-                  border: `1px solid ${taskDone[i] ? 'rgba(16,185,129,0.35)' : 'rgba(124,58,237,0.2)'}`,
+                  background: taskDone[i] ? 'rgba(16,185,129,0.12)' : 'color-mix(in srgb, var(--accent-primary) 8%, transparent)',
+                  border: `1px solid ${taskDone[i] ? 'rgba(16,185,129,0.35)' : 'color-mix(in srgb, var(--accent-primary) 20%, transparent)'}`,
                   transition: 'all 0.3s',
                 }}>
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 5 }}>
                     {taskDone[i]
                       ? <CheckCircle2 size={16} style={{ color: 'var(--accent-success)' }} />
-                      : <div style={{ width: 14, height: 14, border: '2px solid rgba(124,58,237,0.5)', borderTopColor: 'var(--accent-primary)', borderRadius: '50%', animation: 'spin 0.9s linear infinite' }} />
+                      : <div style={{ width: 14, height: 14, border: '2px solid color-mix(in srgb, var(--accent-primary) 50%, transparent)', borderTopColor: 'var(--accent-primary)', borderRadius: '50%', animation: 'spin 0.9s linear infinite' }} />
                     }
                   </div>
                   <div style={{ fontSize: 12, fontWeight: 700, color: taskDone[i] ? 'var(--accent-success)' : 'var(--text-muted)', fontFamily: 'var(--font-display)' }}>
@@ -375,7 +375,7 @@ export default function Writing() {
               })()}
               {!res.errors?.length && res.highlights?.vocabularyToImprove?.length > 0 && (
                 <div style={{ marginTop: 12 }}>
-                  <div style={{ fontSize: 12, color: '#AE5408', fontWeight: 600, marginBottom: 8, textTransform: 'uppercase' }}>Vocab Upgrades</div>
+                  <div style={{ fontSize: 12, color: 'var(--accent-warning)', fontWeight: 600, marginBottom: 8, textTransform: 'uppercase' }}>Vocab Upgrades</div>
                   {res.highlights.vocabularyToImprove.slice(0, 3).map((v, j) => (
                     <div key={j} style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 5, fontSize: 12 }}>
                       <span style={{ color: 'var(--accent-danger)', fontFamily: 'var(--font-score)' }}>{v.original}</span>
@@ -398,7 +398,7 @@ export default function Writing() {
       {/* Header */}
       <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} style={{ marginBottom: 20 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 6 }}>
-          <div style={{ width: 36, height: 36, background: 'rgba(124,58,237,0.15)', border: '1px solid rgba(124,58,237,0.3)', borderRadius: 10, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <div style={{ width: 36, height: 36, background: 'color-mix(in srgb, var(--accent-primary) 15%, transparent)', border: '1px solid color-mix(in srgb, var(--accent-primary) 30%, transparent)', borderRadius: 10, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
             <PenLine size={16} style={{ color: 'var(--accent-primary)' }} />
           </div>
           <h1 style={{ fontSize: isMobile ? 20 : 26 }}>Writing Practice</h1>
@@ -417,8 +417,8 @@ export default function Writing() {
             <button key={i} onClick={() => navigateTo(i)} disabled={isLocked}
               style={{
                 flex: 1, padding: isMobile ? '8px 4px' : '9px 8px', borderRadius: 10,
-                border: `1px solid ${isCurrent ? 'var(--accent-primary)' : isPast ? 'rgba(124,58,237,0.35)' : 'var(--border)'}`,
-                background: isCurrent ? 'rgba(124,58,237,0.15)' : isPast ? 'rgba(124,58,237,0.07)' : 'var(--bg-elevated)',
+                border: `1px solid ${isCurrent ? 'var(--accent-primary)' : isPast ? 'color-mix(in srgb, var(--accent-primary) 35%, transparent)' : 'var(--border)'}`,
+                background: isCurrent ? 'color-mix(in srgb, var(--accent-primary) 15%, transparent)' : isPast ? 'color-mix(in srgb, var(--accent-primary) 7%, transparent)' : 'var(--bg-elevated)',
                 color: isLocked ? 'var(--text-muted)' : isCurrent ? 'var(--accent-glow)' : isPast ? 'var(--accent-primary)' : 'var(--text-secondary)',
                 cursor: isLocked ? 'default' : 'pointer', textAlign: 'center',
                 fontSize: isMobile ? 12 : 12, fontWeight: 600, fontFamily: 'var(--font-display)',
@@ -467,7 +467,7 @@ export default function Writing() {
             </div>
             <span style={{
               fontSize: 13, fontFamily: 'var(--font-score)', fontWeight: 700,
-              color: timeUp ? 'var(--accent-danger)' : timeLeft <= 120 ? 'var(--accent-danger)' : timeLeft <= 300 ? '#AE5408' : 'var(--accent-success)',
+              color: timeUp ? 'var(--accent-danger)' : timeLeft <= 120 ? 'var(--accent-danger)' : timeLeft <= 300 ? 'var(--accent-warning)' : 'var(--accent-success)',
               animation: timeUp ? 'timeblink 1s step-start infinite' : 'none',
             }}>
               ⏱ {timeUp ? "Time's up!" : fmtTime(timeLeft)}

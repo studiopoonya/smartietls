@@ -48,7 +48,19 @@ return [
                         'slug' => 'diagnostic_writing_intro', 'type' => 'ai_writing', 'title' => 'Task 2 Introduction',
                         'instructions' => 'Write only the introduction paragraph for this essay (40 to 80 words). Do not write the full essay.',
                         'rubric' => 'Assess one Task 2 introduction: paraphrased topic and clear position. Estimate the band this paragraph indicates.',
-                        'payload' => ['diagnosticSkill' => 'writing', 'minWords' => 25, 'task' => 'Some people believe universities should focus on practical skills for employment, while others think their main purpose is the pursuit of knowledge. Discuss both views and give your own opinion.'],
+                        'payload' => [
+                            'diagnosticSkill' => 'writing', 'minWords' => 25,
+                            'task' => 'Some people believe universities should focus on practical skills for employment, while others think their main purpose is the pursuit of knowledge. Discuss both views and give your own opinion.',
+                            // Each learner gets one of these (see CurriculumDrill::payloadFor), so placement prompts vary between learners.
+                            'variants' => [
+                                ['task' => 'Some people believe universities should focus on practical skills for employment, while others think their main purpose is the pursuit of knowledge. Discuss both views and give your own opinion.'],
+                                ['task' => 'In many countries, more people are now choosing to work from home. Do the advantages of this trend outweigh the disadvantages?'],
+                                ['task' => 'Some people think governments should spend money on public transport rather than on building new roads. To what extent do you agree or disagree?'],
+                                ['task' => 'Many young people today spend several hours a day on social media. Is this a positive or a negative development?'],
+                                ['task' => 'Some people believe children should start learning a foreign language at primary school rather than at secondary school. Do the advantages of this outweigh the disadvantages?'],
+                                ['task' => 'Some people think protecting the environment is mainly the job of governments, while others believe individuals should take responsibility. Discuss both views and give your own opinion.'],
+                            ],
+                        ],
                     ]],
                 ],
                 [
@@ -58,7 +70,19 @@ return [
                         'slug' => 'diagnostic_speaking_part2', 'type' => 'ai_speaking', 'title' => 'Part 2 Long Turn',
                         'instructions' => 'Prepare for one minute, then speak for up to two minutes.',
                         'rubric' => 'Assess one Part 2 long turn for fluency, vocabulary and grammar. Estimate the band this answer indicates.',
-                        'payload' => ['diagnosticSkill' => 'speaking', 'minWords' => 30, 'prepSeconds' => 60, 'speakSeconds' => 120, 'question' => 'Describe a skill you learned that has been useful to you.', 'cuePoints' => ['What the skill is', 'How you learned it', 'When you use it', 'Explain why it has been useful']],
+                        'payload' => [
+                            'diagnosticSkill' => 'speaking', 'minWords' => 30, 'prepSeconds' => 60, 'speakSeconds' => 120,
+                            'question' => 'Describe a skill you learned that has been useful to you.', 'cuePoints' => ['What the skill is', 'How you learned it', 'When you use it', 'Explain why it has been useful'],
+                            // Each learner gets one of these (see CurriculumDrill::payloadFor), so placement prompts vary between learners.
+                            'variants' => [
+                                ['question' => 'Describe a skill you learned that has been useful to you.', 'cuePoints' => ['What the skill is', 'How you learned it', 'When you use it', 'Explain why it has been useful']],
+                                ['question' => 'Describe a place you visited that you would like to go back to.', 'cuePoints' => ['Where it is', 'When you went there', 'What you did there', 'Explain why you would like to go back']],
+                                ['question' => 'Describe a person who has helped you with your studies or work.', 'cuePoints' => ['Who this person is', 'How you know them', 'How they helped you', 'Explain why their help was important']],
+                                ['question' => 'Describe a book, film or series that you really enjoyed.', 'cuePoints' => ['What it was', 'When you read or watched it', 'What it was about', 'Explain why you enjoyed it']],
+                                ['question' => 'Describe a goal you hope to achieve in the future.', 'cuePoints' => ['What the goal is', 'Why you chose it', 'How you plan to achieve it', 'Explain how you will feel when you achieve it']],
+                                ['question' => 'Describe a piece of technology you use every day.', 'cuePoints' => ['What it is', 'How long you have used it', 'What you use it for', 'Explain why it is important to you']],
+                            ],
+                        ],
                     ]],
                 ],
             ],

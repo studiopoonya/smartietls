@@ -5,13 +5,13 @@ import { useIsMobile } from '../hooks/useIsMobile';
 import GlowCard from '../components/common/GlowCard';
 
 const SECTIONS = [
-  { id: 'all',       label: 'All',       color: '#6A35E8' },
-  { id: 'mindset',   label: 'Mindset',   color: '#CF2873', icon: Heart },
-  { id: 'writing',   label: 'Writing',   color: '#6A35E8', icon: PenLine },
-  { id: 'speaking',  label: 'Speaking',  color: '#0A7A9E', icon: Mic2 },
-  { id: 'reading',   label: 'Reading',   color: '#0A7F5C', icon: BookOpen },
-  { id: 'listening', label: 'Listening', color: '#AE5408', icon: Headphones },
-  { id: 'general',   label: 'General',   color: '#CF2873', icon: Star },
+  { id: 'all',       label: 'All',       color: 'var(--accent-primary)' },
+  { id: 'mindset',   label: 'Mindset',   color: 'var(--accent-primary)', icon: Heart },
+  { id: 'writing',   label: 'Writing',   color: 'var(--accent-primary)', icon: PenLine },
+  { id: 'speaking',  label: 'Speaking',  color: 'var(--accent-primary)', icon: Mic2 },
+  { id: 'reading',   label: 'Reading',   color: 'var(--accent-primary)', icon: BookOpen },
+  { id: 'listening', label: 'Listening', color: 'var(--accent-primary)', icon: Headphones },
+  { id: 'general',   label: 'General',   color: 'var(--accent-primary)', icon: Star },
 ];
 
 const TIPS = [
@@ -67,8 +67,8 @@ const TIPS = [
 ];
 
 const SECTION_COLORS = {
-  mindset: '#CF2873', writing: '#6A35E8', speaking: '#0A7A9E',
-  reading: '#0A7F5C', listening: '#AE5408', general: '#CF2873',
+  mindset: 'var(--accent-primary)', writing: 'var(--accent-primary)', speaking: 'var(--accent-primary)',
+  reading: 'var(--accent-primary)', listening: 'var(--accent-primary)', general: 'var(--accent-primary)',
 };
 
 export default function Tips() {
@@ -85,7 +85,7 @@ export default function Tips() {
       {/* Header */}
       <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} style={{ marginBottom: 20 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 6 }}>
-          <div style={{ width: 36, height: 36, background: 'rgba(124,58,237,0.15)', border: '1px solid rgba(124,58,237,0.3)', borderRadius: 10, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <div style={{ width: 36, height: 36, background: 'color-mix(in srgb, var(--accent-primary) 15%, transparent)', border: '1px solid color-mix(in srgb, var(--accent-primary) 30%, transparent)', borderRadius: 10, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
             <Lightbulb size={16} style={{ color: 'var(--accent-primary)' }} />
           </div>
           <h1 style={{ fontSize: isMobile ? 20 : 26 }}>Tips & Tricks</h1>
@@ -100,9 +100,9 @@ export default function Tips() {
             style={{
               flexShrink: 0, padding: '7px 14px', borderRadius: 20, fontSize: 12, fontWeight: 600,
               fontFamily: 'var(--font-display)', cursor: 'pointer', border: 'none', transition: 'all 0.2s',
-              background: active === s.id ? s.color : 'var(--bg-elevated)',
-              color: active === s.id ? '#fff' : 'var(--text-secondary)',
-              boxShadow: active === s.id ? `0 0 12px ${s.color}55` : 'none',
+              background: active === s.id ? 'var(--accent-lime)' : 'var(--bg-elevated)',
+              color: active === s.id ? 'var(--on-lime)' : 'var(--text-secondary)',
+              boxShadow: active === s.id ? `0 0 12px color-mix(in srgb, ${s.color} 33%, transparent)` : 'none',
             }}>
             {s.label}
           </button>
@@ -112,9 +112,9 @@ export default function Tips() {
       {/* Mindset banner */}
       {(active === 'mindset' || active === 'all') && (
         <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }}
-          style={{ marginBottom: 20, padding: '16px 20px', borderRadius: 14, background: 'linear-gradient(135deg, rgba(236,72,153,0.12), rgba(124,58,237,0.08))', border: '1px solid rgba(236,72,153,0.25)', display: 'flex', alignItems: 'center', gap: 14 }}>
+          style={{ marginBottom: 20, padding: '16px 20px', borderRadius: 14, background: 'linear-gradient(135deg, rgba(236,72,153,0.12), color-mix(in srgb, var(--accent-primary) 8%, transparent))', border: '1px solid rgba(236,72,153,0.25)', display: 'flex', alignItems: 'center', gap: 14 }}>
           <div style={{ width: 40, height: 40, borderRadius: 12, background: 'rgba(236,72,153,0.15)', border: '1px solid rgba(236,72,153,0.3)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-            <Heart size={18} style={{ color: '#CF2873' }} />
+            <Heart size={18} style={{ color: 'var(--accent-primary)' }} />
           </div>
           <div>
             <div style={{ fontSize: 14, fontWeight: 700, fontFamily: 'var(--font-display)', color: 'var(--text-primary)', marginBottom: 3 }}>Kamu sudah di sini — itu sudah setengah jalan.</div>
@@ -142,8 +142,8 @@ export default function Tips() {
       {bonusTips.length > 0 && (
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12 }}>
-            <Star size={13} style={{ color: '#AE5408' }} />
-            <span style={{ fontSize: 12, fontWeight: 700, color: '#AE5408', textTransform: 'uppercase', letterSpacing: '0.06em' }}>Pro Tips ({bonusTips.length})</span>
+            <Star size={13} style={{ color: 'var(--accent-primary)' }} />
+            <span style={{ fontSize: 12, fontWeight: 700, color: 'var(--accent-primary)', textTransform: 'uppercase', letterSpacing: '0.06em' }}>Pro Tips ({bonusTips.length})</span>
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1fr 1fr', gap: 10 }}>
             {bonusTips.map((tip, i) => (
@@ -164,13 +164,13 @@ function TipCard({ tip, isMobile }) {
     <motion.div initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }}>
       <GlowCard style={{ padding: '14px 16px', cursor: 'pointer' }} onClick={() => setOpen(o => !o)}>
         <div style={{ display: 'flex', gap: 12, alignItems: 'flex-start' }}>
-          <div style={{ width: 32, height: 32, borderRadius: 9, background: `${color}18`, border: `1px solid ${color}35`, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, marginTop: 1 }}>
+          <div style={{ width: 32, height: 32, borderRadius: 9, background: `color-mix(in srgb, ${color} 9%, transparent)`, border: `1px solid color-mix(in srgb, ${color} 21%, transparent)`, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, marginTop: 1 }}>
             <Icon size={14} style={{ color }} />
           </div>
           <div style={{ flex: 1, minWidth: 0 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: open ? 8 : 0 }}>
               <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--text-primary)', lineHeight: 1.4 }}>{tip.title}</span>
-              <span style={{ fontSize: 12, padding: '2px 7px', borderRadius: 10, background: `${color}20`, color, fontWeight: 600, flexShrink: 0 }}>
+              <span style={{ fontSize: 12, padding: '2px 7px', borderRadius: 10, background: `color-mix(in srgb, ${color} 13%, transparent)`, color, fontWeight: 600, flexShrink: 0 }}>
                 {tip.section}
               </span>
             </div>

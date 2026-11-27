@@ -17,7 +17,7 @@ function StatCard({ icon: Icon, label, value, sub, color, delay }) {
     <motion.div className="glow-card" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay }}
       style={{ padding: '20px 22px' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12 }}>
-        <div style={{ width: 32, height: 32, borderRadius: 8, background: `${color}18`, border: `1px solid ${color}35`, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        <div style={{ width: 32, height: 32, borderRadius: 8, background: `color-mix(in srgb, ${color} 9%, transparent)`, border: `1px solid color-mix(in srgb, ${color} 21%, transparent)`, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
           <Icon size={15} style={{ color }} />
         </div>
         <span style={{ fontSize: 12, color: 'var(--text-muted)', fontWeight: 500 }}>{label}</span>
@@ -112,13 +112,13 @@ export default function AdminOverview() {
           <h3 style={{ fontSize: 14, fontFamily: 'var(--font-display)', marginBottom: 18, fontWeight: 700 }}>Newest Users</h3>
           {(recent_users ?? []).map((u, i) => (
             <div key={u.id} style={{ display: 'flex', alignItems: 'center', gap: 12, paddingBottom: i < recent_users.length - 1 ? 12 : 0, marginBottom: i < recent_users.length - 1 ? 12 : 0, borderBottom: i < recent_users.length - 1 ? '1px solid var(--border)' : 'none' }}>
-              <div style={{ width: 32, height: 32, borderRadius: '50%', background: 'linear-gradient(135deg, var(--accent-primary), var(--accent-glow))', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 12, fontWeight: 700, color: 'white', flexShrink: 0 }}>
+              <div style={{ width: 32, height: 32, borderRadius: '50%', background: 'var(--grad-primary)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 12, fontWeight: 700, color: 'var(--on-accent)', flexShrink: 0 }}>
                 {u.name?.charAt(0)?.toUpperCase()}
               </div>
               <div style={{ flex: 1, minWidth: 0 }}>
                 <div style={{ fontSize: 13, fontWeight: 600, color: 'var(--text-primary)', display: 'flex', alignItems: 'center', gap: 6 }}>
                   <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{u.name}</span>
-                  {u.is_admin && <span style={{ fontSize: 12, fontWeight: 700, color: 'var(--accent-primary)', background: 'rgba(124,58,237,0.15)', border: '1px solid rgba(124,58,237,0.3)', borderRadius: 4, padding: '1px 5px', flexShrink: 0 }}>ADMIN</span>}
+                  {u.is_admin && <span style={{ fontSize: 12, fontWeight: 700, color: 'var(--accent-primary)', background: 'color-mix(in srgb, var(--accent-primary) 15%, transparent)', border: '1px solid color-mix(in srgb, var(--accent-primary) 30%, transparent)', borderRadius: 4, padding: '1px 5px', flexShrink: 0 }}>ADMIN</span>}
                 </div>
                 <div style={{ fontSize: 12, color: 'var(--text-muted)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{u.email}</div>
               </div>

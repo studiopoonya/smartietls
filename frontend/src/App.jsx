@@ -23,6 +23,7 @@ const MockTest = lazy(() => import('./pages/MockTest'));
 const Vocabulary    = lazy(() => import('./pages/Vocabulary'));
 const Journals      = lazy(() => import('./pages/Journals'));
 const GrammarLab    = lazy(() => import('./pages/GrammarLab'));
+const FoundationEnglish = lazy(() => import('./pages/FoundationEnglish'));
 const JournalReader = lazy(() => import('./pages/JournalReader'));
 const Progress      = lazy(() => import('./pages/Progress'));
 const Tips            = lazy(() => import('./pages/Tips'));
@@ -109,6 +110,7 @@ export default function App() {
               <Route path="/vocabulary" element={<Vocabulary />} />
               <Route path="/journals" element={<Journals />} />
               <Route path="/grammar" element={<GrammarLab />} />
+              <Route path="/foundation" element={<FoundationEnglish />} />
               <Route path="/journals/:id" element={<JournalReader />} />
               <Route path="/progress" element={<Progress />} />
               <Route path="/tips" element={<Tips />} />

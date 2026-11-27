@@ -47,8 +47,8 @@ export default function Setup() {
     <div style={{ maxWidth: 560, margin: '0 auto', padding: isMobile ? '32px 16px 80px' : '60px 24px' }}>
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
         <div style={{ textAlign: 'center', marginBottom: isMobile ? 28 : 44 }}>
-          <div style={{ width: 58, height: 58, borderRadius: 16, background: 'linear-gradient(135deg, var(--accent-primary), var(--accent-glow))', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 16px', boxShadow: '0 0 36px rgba(124,58,237,0.4)' }}>
-            <Key size={24} color="white" />
+          <div style={{ width: 58, height: 58, borderRadius: 16, background: 'var(--grad-primary)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 16px', boxShadow: '0 0 36px color-mix(in srgb, var(--accent-primary) 40%, transparent)' }}>
+            <Key size={24} color="var(--on-accent)" />
           </div>
           <h1 style={{ fontSize: isMobile ? 26 : 34, marginBottom: 10 }}>Setup your AI Tutor</h1>
           <p style={{ color: 'var(--text-secondary)', fontSize: isMobile ? 14 : 16, lineHeight: 1.6 }}>
@@ -66,7 +66,7 @@ export default function Setup() {
             </div>
           )}
 
-          <div style={{ background: 'rgba(6,182,212,0.08)', border: '1px solid rgba(6,182,212,0.2)', borderRadius: 10, padding: '12px 14px', marginBottom: 18, fontSize: 13, color: 'var(--accent-secondary)', display: 'flex', gap: 10 }}>
+          <div style={{ background: 'color-mix(in srgb, var(--accent-primary) 8%, transparent)', border: '1px solid color-mix(in srgb, var(--accent-primary) 20%, transparent)', borderRadius: 10, padding: '12px 14px', marginBottom: 18, fontSize: 13, color: 'var(--accent-secondary)', display: 'flex', gap: 10 }}>
             <ExternalLink size={15} style={{ flexShrink: 0, marginTop: 1 }} />
             <span>Get your free API key at <strong>console.anthropic.com</strong> → API Keys</span>
           </div>
@@ -127,7 +127,7 @@ export default function Setup() {
             </div>
           )}
           <button className="btn-primary" onClick={handleSave} disabled={!apiKey || saving}
-            style={{ width: '100%', padding: isMobile ? '15px' : '16px', fontSize: isMobile ? 16 : 17, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, boxShadow: testResult?.ok ? '0 0 24px rgba(124,58,237,0.5)' : 'none' }}>
+            style={{ width: '100%', padding: isMobile ? '15px' : '16px', fontSize: isMobile ? 16 : 17, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, boxShadow: testResult?.ok ? '0 0 24px color-mix(in srgb, var(--accent-primary) 50%, transparent)' : 'none' }}>
             {saving ? 'Saving...' : <><span>Save API Key</span><ArrowRight size={18} /></>}
           </button>
         </div>

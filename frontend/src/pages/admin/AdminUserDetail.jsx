@@ -92,14 +92,14 @@ export default function AdminUserDetail() {
       <motion.div className="glow-card" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}
         style={{ padding: isMobile ? '20px 18px' : '24px 28px', marginBottom: 20, display: 'flex', flexDirection: isMobile ? 'column' : 'row', alignItems: isMobile ? 'stretch' : 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 16 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: isMobile ? 14 : 18 }}>
-          <div style={{ width: isMobile ? 46 : 54, height: isMobile ? 46 : 54, borderRadius: '50%', background: 'linear-gradient(135deg, var(--accent-primary), var(--accent-glow))', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: isMobile ? 17 : 20, fontWeight: 700, color: 'white', flexShrink: 0, boxShadow: '0 0 20px rgba(124,58,237,0.4)' }}>
+          <div style={{ width: isMobile ? 46 : 54, height: isMobile ? 46 : 54, borderRadius: '50%', background: 'var(--grad-primary)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: isMobile ? 17 : 20, fontWeight: 700, color: 'var(--on-accent)', flexShrink: 0, boxShadow: '0 0 20px color-mix(in srgb, var(--accent-primary) 40%, transparent)' }}>
             {user?.name?.charAt(0)?.toUpperCase()}
           </div>
           <div style={{ minWidth: 0 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 4, flexWrap: 'wrap' }}>
               <h2 style={{ fontSize: isMobile ? 17 : 20, fontFamily: 'var(--font-display)', fontWeight: 700 }}>{user?.name}</h2>
               {user?.is_admin && (
-                <span style={{ fontSize: 12, fontWeight: 700, color: 'var(--accent-primary)', background: 'rgba(124,58,237,0.15)', border: '1px solid rgba(124,58,237,0.3)', borderRadius: 5, padding: '2px 7px' }}>ADMIN</span>
+                <span style={{ fontSize: 12, fontWeight: 700, color: 'var(--accent-primary)', background: 'color-mix(in srgb, var(--accent-primary) 15%, transparent)', border: '1px solid color-mix(in srgb, var(--accent-primary) 30%, transparent)', borderRadius: 5, padding: '2px 7px' }}>ADMIN</span>
               )}
             </div>
             <div style={{ fontSize: 13, color: 'var(--text-muted)', overflowWrap: 'break-word' }}>{user?.email}</div>
@@ -116,7 +116,7 @@ export default function AdminUserDetail() {
             <Pencil size={14} /> Edit
           </button>
           <button onClick={handleToggleAdmin} disabled={toggleAdmin.isPending}
-            style={{ display: 'flex', alignItems: 'center', gap: 7, padding: '9px 16px', borderRadius: 8, border: '1px solid rgba(124,58,237,0.35)', background: 'rgba(124,58,237,0.1)', color: 'var(--accent-glow)', cursor: 'pointer', fontSize: 13, fontWeight: 600, transition: 'all 0.2s', flex: isMobile ? 1 : 'unset', justifyContent: 'center' }}>
+            style={{ display: 'flex', alignItems: 'center', gap: 7, padding: '9px 16px', borderRadius: 8, border: '1px solid color-mix(in srgb, var(--accent-primary) 35%, transparent)', background: 'color-mix(in srgb, var(--accent-primary) 10%, transparent)', color: 'var(--accent-glow)', cursor: 'pointer', fontSize: 13, fontWeight: 600, transition: 'all 0.2s', flex: isMobile ? 1 : 'unset', justifyContent: 'center' }}>
             {user?.is_admin ? <ShieldOff size={14} /> : <Shield size={14} />}
             {user?.is_admin ? 'Revoke Admin' : 'Grant Admin'}
           </button>
@@ -273,7 +273,7 @@ export default function AdminUserDetail() {
                 <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
                   {TARGET_BANDS.map(b => (
                     <button key={b} type="button" onClick={() => setEditForm(f => ({ ...f, target_band: b }))}
-                      style={{ padding: '7px 13px', borderRadius: 8, border: `1px solid ${editForm.target_band === b ? 'var(--accent-primary)' : 'var(--border)'}`, background: editForm.target_band === b ? 'rgba(124,58,237,0.2)' : 'var(--bg-elevated)', color: editForm.target_band === b ? 'var(--accent-glow)' : 'var(--text-secondary)', cursor: 'pointer', fontFamily: 'var(--font-score)', fontSize: 13, fontWeight: 700 }}>
+                      style={{ padding: '7px 13px', borderRadius: 8, border: `1px solid ${editForm.target_band === b ? 'var(--accent-primary)' : 'var(--border)'}`, background: editForm.target_band === b ? 'color-mix(in srgb, var(--accent-primary) 20%, transparent)' : 'var(--bg-elevated)', color: editForm.target_band === b ? 'var(--accent-glow)' : 'var(--text-secondary)', cursor: 'pointer', fontFamily: 'var(--font-score)', fontSize: 13, fontWeight: 700 }}>
                       {b}
                     </button>
                   ))}

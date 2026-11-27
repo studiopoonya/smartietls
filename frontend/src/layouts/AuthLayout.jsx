@@ -8,7 +8,7 @@ export default function AuthLayout() {
       {/* Ambient background */}
       <div style={{
         position: 'fixed', inset: 0, pointerEvents: 'none',
-        background: 'radial-gradient(ellipse 60% 40% at 50% -10%, rgba(124,58,237,0.15) 0%, transparent 70%), radial-gradient(ellipse 40% 30% at 90% 90%, rgba(6,182,212,0.08) 0%, transparent 60%)',
+        background: 'radial-gradient(ellipse 60% 40% at 50% -10%, color-mix(in srgb, var(--accent-primary) 15%, transparent) 0%, transparent 70%), radial-gradient(ellipse 40% 30% at 90% 90%, color-mix(in srgb, var(--accent-primary) 8%, transparent) 0%, transparent 60%)',
         zIndex: 0
       }} />
       <div style={{ position: 'relative', zIndex: 1, display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>

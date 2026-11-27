@@ -222,4 +222,60 @@ XML;
 
         $this->getJson('/api/journals?q=never searched')->assertStatus(502);
     }
+
+    public function test_opening_an_article_records_it_and_stars_are_kept(): void
+    {
+        $this->fakeEuropePmc([$this->record('PMC1', 'cc by')]);
+
+        $this->getJson('/api/journals/PMC1')->assertOk()->assertJsonPath('starred', false);
+        $this->putJson('/api/journals/PMC1/star', ['starred' => true])->assertOk()->assertJsonPath('starred', true);
+
+        // Reading it again keeps the star.
+        $this->getJson('/api/journals/PMC1')->assertOk()->assertJsonPath('starred', true);
+
+        $library = $this->getJson('/api/journals/library')->assertOk();
+        $library->assertJsonPath('starred.0.id', 'PMC1')->assertJsonPath('starred.0.title', 'Sleep and study')
+            ->assertJsonPath('recent.0.id', 'PMC1')->assertJsonPath('recent.0.journal', 'BMC Psychology');
+
+        $this->putJson('/api/journals/PMC1/star', ['starred' => false])->assertOk()->assertJsonPath('starred', false);
+        $this->getJson('/api/journals/library')->assertJsonCount(0, 'starred')->assertJsonCount(1, 'recent');
+    }
+
+    public function test_a_search_card_can_star_an_unopened_article_and_results_show_my_flags(): void
+    {
+        $this->putJson('/api/journals/PMC2/star', ['starred' => true])->assertStatus(422);
+        $this->putJson('/api/journals/PMC2/star', ['starred' => true, 'title' => 'Exercise and memory', 'journal' => 'J Sci', 'year' => 2024, 'authors' => 'Ng T'])
+            ->assertOk()->assertJsonPath('starred', true);
+
+        // Starred from search but never opened: it is saved, but not in the reading history.
+        $this->getJson('/api/journals/library')->assertJsonPath('starred.0.id', 'PMC2')->assertJsonCount(0, 'recent');
+
+        $this->fakeEuropePmc([$this->record('PMC1', 'cc by'), $this->record('PMC2', 'cc by')]);
+        $this->getJson('/api/journals/PMC1')->assertOk();
+
+        $results = collect($this->getJson('/api/journals?q=sleep')->assertOk()->json('results'))->keyBy('id');
+        $this->assertSame([true, false], [$results['PMC1']['read'], $results['PMC1']['starred']]);
+        $this->assertSame([false, true], [$results['PMC2']['read'], $results['PMC2']['starred']]);
+    }
+
+    public function test_stars_and_history_are_private_to_each_learner(): void
+    {
+        $this->putJson('/api/journals/PMC3/star', ['starred' => true, 'title' => 'Mine'])->assertOk();
+
+        Sanctum::actingAs(User::factory()->create());
+        $this->getJson('/api/journals/library')->assertJsonCount(0, 'starred')->assertJsonCount(0, 'recent');
+        $this->putJson('/api/journals/notanid/star', ['starred' => true, 'title' => 'x'])->assertNotFound();
+    }
+
+    public function test_starring_twice_and_unstarring_an_unopened_article_stays_consistent(): void
+    {
+        $meta = ['title' => 'Exercise and memory', 'journal' => 'J Sci'];
+
+        $this->putJson('/api/journals/PMC5/star', ['starred' => true] + $meta)->assertOk()->assertJsonPath('starred', true);
+        $this->putJson('/api/journals/PMC5/star', ['starred' => true] + $meta)->assertOk()->assertJsonPath('starred', true);
+        $this->assertSame(1, \App\Models\JournalRead::where('pmcid', 'PMC5')->count());
+
+        $this->putJson('/api/journals/PMC5/star', ['starred' => false] + $meta)->assertOk()->assertJsonPath('starred', false);
+        $this->getJson('/api/journals/library')->assertJsonCount(0, 'starred');
+    }
 }

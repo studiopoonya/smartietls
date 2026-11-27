@@ -26,8 +26,8 @@ export default function AdminLayout() {
       <div style={{ minHeight: '100vh', background: 'transparent' }}>
         <header style={{ position: 'sticky', top: 0, zIndex: 50, background: 'var(--header-bg)', backdropFilter: 'blur(20px)', borderBottom: '1px solid var(--border)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '12px 16px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 9 }}>
-            <div style={{ width: 30, height: 30, borderRadius: 8, background: 'linear-gradient(135deg, var(--accent-primary), var(--accent-glow))', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-              <Shield size={14} color="white" />
+            <div style={{ width: 30, height: 30, borderRadius: 8, background: 'var(--grad-primary)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+              <Shield size={14} color="var(--on-accent)" />
             </div>
             <span style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 15, color: 'var(--text-primary)' }}>Admin Panel</span>
           </div>
@@ -52,8 +52,8 @@ export default function AdminLayout() {
                 style={{ position: 'fixed', top: 0, left: 0, bottom: 0, zIndex: 201, width: 260, background: 'var(--bg-secondary)', borderRight: '1px solid var(--border)', display: 'flex', flexDirection: 'column' }}>
                 <div style={{ padding: '18px 16px', borderBottom: '1px solid var(--border)', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                    <div style={{ width: 32, height: 32, borderRadius: 9, background: 'linear-gradient(135deg, var(--accent-primary), var(--accent-glow))', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                      <Shield size={15} color="white" />
+                    <div style={{ width: 32, height: 32, borderRadius: 9, background: 'var(--grad-primary)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                      <Shield size={15} color="var(--on-accent)" />
                     </div>
                     <span style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 15 }}>Admin Panel</span>
                   </div>
@@ -63,7 +63,7 @@ export default function AdminLayout() {
                 </div>
 
                 <div style={{ margin: '12px 12px 4px', padding: 12, background: 'var(--bg-elevated)', borderRadius: 12, border: '1px solid var(--border)', display: 'flex', alignItems: 'center', gap: 10 }}>
-                  <div style={{ width: 34, height: 34, borderRadius: '50%', background: 'linear-gradient(135deg, var(--accent-primary), var(--accent-glow))', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 13, fontWeight: 700, color: 'white', flexShrink: 0 }}>
+                  <div style={{ width: 34, height: 34, borderRadius: '50%', background: 'var(--grad-primary)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 13, fontWeight: 700, color: 'var(--on-accent)', flexShrink: 0 }}>
                     {user?.name?.charAt(0)?.toUpperCase()}
                   </div>
                   <div style={{ overflow: 'hidden' }}>
@@ -78,11 +78,11 @@ export default function AdminLayout() {
                       style={({ isActive }) => ({
                         display: 'flex', alignItems: 'center', gap: 12,
                         padding: '11px 12px', borderRadius: 10, marginBottom: 2,
-                        background: isActive ? 'rgba(124,58,237,0.15)' : 'transparent',
+                        background: isActive ? 'color-mix(in srgb, var(--accent-primary) 15%, transparent)' : 'transparent',
                         color: isActive ? 'var(--accent-glow)' : 'var(--text-secondary)',
                         textDecoration: 'none', fontSize: 15,
                         fontWeight: isActive ? 600 : 400,
-                        border: isActive ? '1px solid rgba(124,58,237,0.3)' : '1px solid transparent',
+                        border: isActive ? '1px solid color-mix(in srgb, var(--accent-primary) 30%, transparent)' : '1px solid transparent',
                       })}>
                       <item.icon size={17} />
                       {item.label}
@@ -115,8 +115,8 @@ export default function AdminLayout() {
       <div style={{ width: 220, background: 'var(--bg-card)', borderRight: '1px solid var(--border)', display: 'flex', flexDirection: 'column', flexShrink: 0, position: 'sticky', top: 0, height: '100vh' }}>
         <div style={{ padding: '18px 16px', borderBottom: '1px solid var(--border)' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <div style={{ width: 34, height: 34, borderRadius: 9, background: 'linear-gradient(135deg, var(--accent-primary), var(--accent-glow))', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 0 16px rgba(124,58,237,0.4)', flexShrink: 0 }}>
-              <Shield size={16} color="white" />
+            <div style={{ width: 34, height: 34, borderRadius: 9, background: 'var(--grad-primary)', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 0 16px color-mix(in srgb, var(--accent-primary) 40%, transparent)', flexShrink: 0 }}>
+              <Shield size={16} color="var(--on-accent)" />
             </div>
             <div>
               <div style={{ fontSize: 13, fontWeight: 700, fontFamily: 'var(--font-display)', color: 'var(--text-primary)', lineHeight: 1.2 }}>Admin Panel</div>
@@ -131,11 +131,11 @@ export default function AdminLayout() {
               style={({ isActive }) => ({
                 display: 'flex', alignItems: 'center', gap: 10,
                 padding: '9px 12px', borderRadius: 8, marginBottom: 2,
-                background: isActive ? 'rgba(124,58,237,0.15)' : 'transparent',
+                background: isActive ? 'color-mix(in srgb, var(--accent-primary) 15%, transparent)' : 'transparent',
                 color: isActive ? 'var(--accent-glow)' : 'var(--text-secondary)',
                 textDecoration: 'none', fontSize: 14,
                 fontWeight: isActive ? 600 : 400,
-                border: isActive ? '1px solid rgba(124,58,237,0.3)' : '1px solid transparent',
+                border: isActive ? '1px solid color-mix(in srgb, var(--accent-primary) 30%, transparent)' : '1px solid transparent',
                 transition: 'all 0.15s',
               })}>
               <item.icon size={15} />

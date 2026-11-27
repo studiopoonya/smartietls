@@ -32,7 +32,7 @@ export default function FeedbackLanguageToggle({ label = 'Feedback in' }) {
       <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: 12, color: 'var(--text-muted)' }}><Languages size={14} /> {label}</span>
       <div role="radiogroup" aria-label="Feedback language" style={{ display: 'inline-flex', padding: 3, borderRadius: 12, background: 'var(--bg-elevated)', border: '1px solid var(--border)' }}>
         {[['en', 'English'], ['id', 'Bahasa']].map(([value, text]) => (
-          <button key={value} type="button" role="radio" data-compact aria-checked={language === value} onClick={() => language !== value && setLanguage(value)} style={{ padding: '6px 12px', borderRadius: 9, fontSize: 13, fontWeight: 700, cursor: 'pointer', border: 'none', background: language === value ? 'var(--accent-primary)' : 'transparent', color: language === value ? 'white' : 'var(--text-secondary)' }}>{text}</button>
+          <button key={value} type="button" role="radio" data-compact aria-checked={language === value} onClick={() => language !== value && setLanguage(value)} style={{ padding: '6px 12px', borderRadius: 9, fontSize: 13, fontWeight: 700, cursor: 'pointer', border: 'none', background: language === value ? 'var(--accent-lime)' : 'transparent', color: language === value ? 'var(--on-accent)' : 'var(--text-secondary)' }}>{text}</button>
         ))}
       </div>
     </div>

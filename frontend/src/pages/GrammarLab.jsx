@@ -11,6 +11,7 @@ import StagedLoader, { GRAMMAR_STAGES, PRACTICE_STAGES } from '../components/fee
 import WeaknessPractice from '../components/drills/WeaknessPractice';
 import { wordCount } from '../components/drills/parts';
 import SentenceBuilder from '../components/drills/SentenceBuilder';
+import DictationPractice from '../components/drills/DictationPractice';
 import FeedbackLanguageToggle, { useFeedbackLanguage } from '../components/common/FeedbackLanguage';
 import { useQueryClient } from '@tanstack/react-query';
 
@@ -29,7 +30,7 @@ function Segmented({ options, value, onChange, label }) {
   return (
     <div role="tablist" aria-label={label} style={{ display: 'inline-flex', padding: 3, borderRadius: 12, background: 'var(--bg-elevated)', border: '1px solid var(--border)' }}>
       {options.map(([id, text]) => (
-        <button key={id} type="button" role="tab" data-compact aria-selected={value === id} onClick={() => onChange(id)} style={{ padding: '7px 14px', borderRadius: 9, fontSize: 13, fontWeight: 700, cursor: 'pointer', border: 'none', background: value === id ? 'var(--accent-primary)' : 'transparent', color: value === id ? 'white' : 'var(--text-secondary)' }}>{text}</button>
+        <button key={id} type="button" role="tab" data-compact aria-selected={value === id} onClick={() => onChange(id)} style={{ padding: '7px 14px', borderRadius: 9, fontSize: 13, fontWeight: 700, cursor: 'pointer', border: 'none', background: value === id ? 'var(--accent-lime)' : 'transparent', color: value === id ? 'var(--on-accent)' : 'var(--text-secondary)' }}>{text}</button>
       ))}
     </div>
   );
@@ -216,7 +217,7 @@ export default function GrammarLab() {
   const [params, setParams] = useSearchParams();
   const [language] = useFeedbackLanguage();
   const { data: history } = useGrammarHistory();
-  const tab = params.get('tab') === 'practice' ? 'practice' : 'check';
+  const tab = ['practice', 'dictation'].includes(params.get('tab')) ? params.get('tab') : 'check';
   const topic = topicById(params.get('topic'));
   const progress = history?.progress ?? {};
   const masteredCount = GRAMMAR_TOPICS.filter(t => isMastered(progress[t.id])).length;
@@ -235,8 +236,8 @@ export default function GrammarLab() {
       </motion.div>
 
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap', marginBottom: 18 }}>
-        <Segmented label="Grammar Lab section" value={tab} onChange={value => setParams(value === 'practice' ? { tab: 'practice' } : {})} options={[['check', 'Check my writing'], ['practice', 'Practise a rule']]} />
-        <FeedbackLanguageToggle label="Explain in" />
+        <Segmented label="Grammar Lab section" value={tab} onChange={value => setParams(value === 'check' ? {} : { tab: value })} options={[['check', isMobile ? 'Check' : 'Check my writing'], ['practice', isMobile ? 'Rules' : 'Practise a rule'], ['dictation', 'Dictation']]} />
+        {tab !== 'dictation' && <FeedbackLanguageToggle label="Explain in" />}
       </div>
 
       {tab === 'check' && (
@@ -248,6 +249,8 @@ export default function GrammarLab() {
           <RecentChecks recent={history?.recent} />
         </>
       )}
+
+      {tab === 'dictation' && <DictationPractice />}
 
       {tab === 'practice' && (topic ? (
         <TopicView topic={topic} language={language} checksLeft={history?.checksLeft} progress={progress[topic.id]} onBack={() => setParams({ tab: 'practice' })} onPractise={openTopic} />
@@ -268,13 +271,13 @@ export default function GrammarLab() {
               const isNext = nextTopic?.id === item.id;
               return (
                 <button key={item.id} type="button" onClick={() => openTopic(item.id)} className="glow-card" style={{ textAlign: 'left', padding: 14, cursor: 'pointer', display: 'flex', gap: 12, alignItems: 'flex-start', border: `${isNext ? 2 : 1}px solid ${isNext ? 'var(--accent-primary)' : 'var(--border)'}` }}>
-                  <span style={{ width: 30, height: 30, borderRadius: '50%', flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', background: mastered ? 'var(--accent-success)' : 'color-mix(in srgb, var(--accent-primary) 14%, transparent)', color: mastered ? 'white' : 'var(--accent-primary)', fontFamily: 'var(--font-score)', fontWeight: 700, fontSize: 13 }}>
+                  <span style={{ width: 30, height: 30, borderRadius: '50%', flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', background: mastered ? 'var(--accent-success)' : 'color-mix(in srgb, var(--accent-primary) 14%, transparent)', color: mastered ? 'var(--on-accent)' : 'var(--accent-primary)', fontFamily: 'var(--font-score)', fontWeight: 700, fontSize: 13 }}>
                     {mastered ? <CheckCircle size={16} /> : i + 1}
                   </span>
                   <span style={{ minWidth: 0, flex: 1 }}>
                     <span style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap', marginBottom: 3 }}>
                       <span style={{ fontSize: 15, fontWeight: 700, fontFamily: 'var(--font-display)', color: 'var(--text-primary)' }}>{item.title}</span>
-                      {isNext && <span style={{ fontSize: 11, fontWeight: 700, color: 'white', background: 'var(--accent-primary)', padding: '1px 8px', borderRadius: 99 }}>{masteredCount === 0 ? 'Start here' : 'Up next'}</span>}
+                      {isNext && <span style={{ fontSize: 11, fontWeight: 700, color: 'var(--on-accent)', background: 'var(--accent-lime)', padding: '1px 8px', borderRadius: 99 }}>{masteredCount === 0 ? 'Start here' : 'Up next'}</span>}
                     </span>
                     <span style={{ display: 'block', fontSize: 13, color: 'var(--text-muted)', lineHeight: 1.5 }}>
                       {mastered ? 'Mastered' : <span style={{ textDecoration: 'line-through', color: 'var(--accent-danger)' }}>{item.examples[0][0]}</span>}

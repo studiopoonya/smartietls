@@ -102,6 +102,32 @@ class CurriculumProgress
         ];
     }
 
+    /**
+     * Bands from the placement diagnostic, shaped like a progress snapshot, for learners whose
+     * diagnostic did not write one. Pages then show their real baseline instead of "no data".
+     */
+    public function diagnosticSnapshot(User $user): ?object
+    {
+        $bands = DiagnosticResult::where('user_id', $user->id)->pluck('band', 'skill')->map(fn ($b) => (float) $b);
+        if ($bands->isEmpty()) return null;
+
+        return (object) [
+            // Same rounding as StudyActivity::recordBands, so the overall does not shift once a real snapshot exists.
+            'overall_band'   => round($bands->avg(), 1),
+            'writing_band'   => $bands['writing'] ?? null,
+            'speaking_band'  => $bands['speaking'] ?? null,
+            'reading_band'   => $bands['reading'] ?? null,
+            'listening_band' => $bands['listening'] ?? null,
+        ];
+    }
+
+    /** Free-practice sessions plus submitted course drills: the one count both Dashboard and Progress show. */
+    public function practiceSessionCount(User $user): int
+    {
+        return $user->learningSessions()->count()
+            + DrillAttempt::where('user_id', $user->id)->whereNotNull('submitted_at')->count();
+    }
+
     /** Lessons a learner must finish. The optional Phase 1 theory review is left out of plan pacing. */
     private function requiredLessons()
     {
