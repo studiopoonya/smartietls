@@ -1,5 +1,6 @@
 import { useMemo, useRef, useState } from 'react';
 import { CheckCircle, RotateCcw, XCircle } from 'lucide-react';
+import { playCorrect, playWrong } from '../../lib/sfx';
 
 const stripEnd = (sentence) => sentence.trim().replace(/[.!?]+$/, '');
 
@@ -28,7 +29,7 @@ function BuilderItem({ sentence, number, seed, onCorrect }) {
   const check = () => {
     const correct = answer === target;
     setStatus(correct ? 'correct' : 'wrong');
-    if (correct) onCorrect?.();
+    if (correct) { playCorrect(); onCorrect?.(); } else playWrong();
   };
 
   return (

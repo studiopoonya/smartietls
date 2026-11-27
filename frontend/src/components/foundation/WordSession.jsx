@@ -1,5 +1,6 @@
 import { useMemo, useRef, useState } from 'react';
-import { ArrowRight, CheckCircle, PartyPopper, Volume2, X, XCircle } from 'lucide-react';
+import { ArrowRight, CheckCircle, Eye, PartyPopper, Volume2, X, XCircle } from 'lucide-react';
+import { playCorrect, playWrong } from '../../lib/sfx';
 import { useAnswerWord } from '../../hooks/useFoundation';
 import { hasSpeechSynthesis, speak } from '../../lib/speech';
 import { normalizeWord } from '../../lib/dictation';
@@ -52,20 +53,44 @@ function LearnCard({ word, position, total, onNext }) {
   );
 }
 
+/**
+ * Type the missing word. A wrong answer does not give the word away: the learner tries again with
+ * one more letter shown, or chooses to see it. Only the first try counts for spaced repetition.
+ */
 function GapQuiz({ word, position, total, onAnswered, onNext }) {
   const { before, answer, after } = useMemo(() => blankOut(word.example, word.word), [word]);
   const [typed, setTyped] = useState('');
   const [result, setResult] = useState(null);
+  const [misses, setMisses] = useState(0);
+  const [wrongNow, setWrongNow] = useState(false);
   const inputRef = useRef(null);
 
   const check = () => {
-    if (!typed.trim() || result) return;
+    // The same wrong answer again does not count as another try; the learner has to change it first.
+    if (!typed.trim() || result || wrongNow) return;
     const correct = sameAnswer(typed, answer);
-    setResult({ correct });
-    onAnswered(correct);
+    if (misses === 0) onAnswered(correct);
+    if (correct) {
+      playCorrect();
+      const exact = typed.trim().toLowerCase() === answer.toLowerCase();
+      setResult({ correct: true, firstTry: misses === 0, otherSpelling: !exact && normalizeWord(typed.trim()) !== normalizeWord(answer) });
+    } else {
+      playWrong();
+      setMisses(m => m + 1);
+      setWrongNow(true);
+      inputRef.current?.select();
+    }
   };
 
-  const hint = answer.split('').map((ch, i) => (i === 0 || ch === ' ' ? ch : '_')).join(' ');
+  const showAnswer = () => {
+    if (result) return;
+    if (misses === 0) onAnswered(false);
+    setResult({ correct: false });
+  };
+
+  // One more letter of the word for each wrong try, never the whole word.
+  const shown = Math.min(1 + misses, Math.max(1, answer.length - 1));
+  const hint = answer.split('').map((ch, i) => (i < shown || ch === ' ' ? ch : '_')).join(' ');
 
   return (
     <div>
@@ -74,7 +99,7 @@ function GapQuiz({ word, position, total, onAnswered, onNext }) {
       <div style={{ fontSize: 18, fontWeight: 700, color: 'var(--accent-secondary)', marginBottom: 14 }}>🇮🇩 {word.meaning}</div>
       <div style={{ padding: '12px 14px', borderRadius: 12, background: 'var(--bg-elevated)', fontSize: 16, lineHeight: 1.7, color: 'var(--text-primary)', marginBottom: 6 }}>
         {before}
-        <span style={{ display: 'inline-block', minWidth: 70, borderBottom: '2px solid var(--accent-primary)', textAlign: 'center', fontWeight: 700, color: result ? (result.correct ? 'var(--accent-success)' : 'var(--accent-danger)') : 'var(--text-muted)' }}>
+        <span style={{ display: 'inline-block', minWidth: 70, borderBottom: '2px solid var(--accent-primary)', textAlign: 'center', fontWeight: 700, color: result ? (result.correct ? 'var(--accent-success)' : 'var(--accent-warning)') : 'var(--text-muted)' }}>
           {result ? answer : hint}
         </span>
         {after}
@@ -87,7 +112,7 @@ function GapQuiz({ word, position, total, onAnswered, onNext }) {
         value={typed}
         readOnly={!!result}
         autoFocus
-        onChange={e => setTyped(e.target.value)}
+        onChange={e => { setTyped(e.target.value); setWrongNow(false); }}
         onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); if (result) onNext(); else check(); } }}
         placeholder="Type the word"
         spellCheck={false}
@@ -97,11 +122,29 @@ function GapQuiz({ word, position, total, onAnswered, onNext }) {
         style={{ fontSize: 17, marginBottom: 12 }}
       />
       {!result ? (
-        <button type="button" className="btn-primary" disabled={!typed.trim()} onClick={check} style={{ padding: '12px 22px', fontSize: 15 }}>Check</button>
+        <div>
+          {wrongNow && (
+            <div role="status" style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 14, fontWeight: 700, color: 'var(--accent-danger)', marginBottom: 12 }}>
+              <XCircle size={17} /> Not quite. Look at the hint and try again.
+            </div>
+          )}
+          <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
+            <button type="button" className="btn-primary" disabled={!typed.trim() || wrongNow} onClick={check} style={{ padding: '12px 22px', fontSize: 15 }}>{misses ? 'Check again' : 'Check'}</button>
+            {misses > 0 && (
+              <button type="button" data-compact onClick={showAnswer} style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: 14, fontWeight: 600, color: 'var(--text-secondary)', textDecoration: 'underline' }}>Show the answer</button>
+            )}
+          </div>
+        </div>
       ) : (
         <div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 15, fontWeight: 700, marginBottom: 12, color: result.correct ? 'var(--accent-success)' : 'var(--accent-danger)' }}>
-            {result.correct ? <><CheckCircle size={18} /> Correct!</> : <><XCircle size={18} /> Not quite. The word is <b style={{ fontFamily: 'var(--font-display)' }}>{answer}</b>. It comes back tomorrow.</>}
+          <div style={{ display: 'flex', alignItems: 'flex-start', gap: 8, fontSize: 15, fontWeight: 700, marginBottom: 12, lineHeight: 1.5, color: result.correct ? 'var(--accent-success)' : 'var(--accent-warning)' }}>
+            {result.correct ? <CheckCircle size={18} style={{ flexShrink: 0, marginTop: 2 }} /> : <Eye size={18} style={{ flexShrink: 0, marginTop: 2 }} />}
+            <span>
+              {result.correct
+                ? (result.firstTry ? 'Correct!' : 'Correct! You got it on another try, so it comes back tomorrow for one more practice.')
+                : <>The word is <b style={{ fontFamily: 'var(--font-display)' }}>{answer}</b>. It comes back tomorrow.</>}
+              {result.otherSpelling && <span style={{ display: 'block', fontSize: 13, fontWeight: 500, color: 'var(--text-secondary)' }}>You used the American spelling. In British English it is “{answer}”. Both are accepted in IELTS.</span>}
+            </span>
           </div>
           <button type="button" className="btn-primary" onClick={onNext} style={{ padding: '12px 22px', fontSize: 15, display: 'inline-flex', alignItems: 'center', gap: 8 }}>
             {position < total ? 'Next' : 'Finish'} <ArrowRight size={16} />

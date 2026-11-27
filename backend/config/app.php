@@ -54,6 +54,9 @@ return [
 
     'url' => env('APP_URL', 'http://localhost'),
 
+    // The learner-facing web app, used for links in emails (password reset).
+    'frontend_url' => rtrim(env('FRONTEND_URL', 'https://smartietls.online'), '/'),
+
     /*
     |--------------------------------------------------------------------------
     | Application Timezone

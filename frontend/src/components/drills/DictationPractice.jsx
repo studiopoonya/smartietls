@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { CheckCircle, Headphones, Play, RotateCcw, Snail, Trophy, Volume2 } from 'lucide-react';
 import { DICTATION_LEVELS, SENTENCES_PER_SET } from '../../data/dictationSentences';
 import { compareSentence } from '../../lib/dictation';
+import { playCorrect, playWrong } from '../../lib/sfx';
 import { hasSpeechSynthesis, speak, stopSpeaking, useIsSpeaking } from '../../lib/speech';
 
 function pickSet(level, count = SENTENCES_PER_SET) {
@@ -83,7 +84,9 @@ export default function DictationPractice({ fixedLevel, count = SENTENCES_PER_SE
   const check = () => {
     if (!typed.trim() || result) return;
     stopSpeaking();
-    setResults(r => { const next = [...r]; next[index] = { ...compareSentence(sentence, typed), typed, plays }; return next; });
+    const comparison = compareSentence(sentence, typed);
+    if (comparison.perfect) playCorrect(); else playWrong();
+    setResults(r => { const next = [...r]; next[index] = { ...comparison, typed, plays }; return next; });
   };
 
   const next = () => {
