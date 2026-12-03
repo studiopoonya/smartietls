@@ -228,6 +228,7 @@ function FlashcardMode({ words, onClose }) {
                 {/* Back */}
                 <div style={{ position: 'absolute', inset: 0, backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden', transform: 'rotateY(180deg)', background: 'linear-gradient(135deg, color-mix(in srgb, var(--accent-primary) 12%, transparent), color-mix(in srgb, var(--accent-primary) 6%, transparent))', border: '1px solid color-mix(in srgb, var(--accent-primary) 30%, transparent)', borderRadius: 20, padding: '24px 26px', boxShadow: '0 8px 40px color-mix(in srgb, var(--accent-primary) 15%, transparent)', overflowY: 'auto' }}>
                   <div style={{ fontSize: 22, fontWeight: 700, fontFamily: 'var(--font-display)', color: 'var(--accent-primary)', marginBottom: 10 }}>{card.word}</div>
+                  {card.definition_data?.meaningId && <div style={{ fontSize: 15, fontWeight: 700, color: 'var(--text-primary)', marginBottom: 8 }}>🇮🇩 {card.definition_data.meaningId}</div>}
                   <p style={{ fontSize: 14, color: 'var(--text-primary)', lineHeight: 1.75, marginBottom: 14, paddingLeft: 12, borderLeft: '3px solid var(--accent-primary)' }}>
                     {card.definition_data?.definition}
                   </p>
@@ -443,7 +444,7 @@ export default function Vocabulary() {
                   {/* Word + badge + actions row */}
                   <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 4 }}>
                     <span style={{ fontFamily: 'var(--font-display)', fontSize: 16, fontWeight: 700, color: 'var(--text-primary)' }}>{v.word}</span>
-                    <span className="badge badge-purple" style={{ fontSize: 12 }}>{v.definition_data?.bandLevel}</span>
+                    {v.definition_data?.bandLevel && <span className="badge badge-purple" style={{ fontSize: 12 }}>{v.definition_data.bandLevel}</span>}
                     <div style={{ display: 'flex', gap: 6, marginLeft: 'auto', flexShrink: 0 }}>
                       <button onClick={() => reviewMutation.mutate(v.id)} style={{ width: 30, height: 30, borderRadius: 8, background: 'rgba(16,185,129,0.1)', border: '1px solid rgba(16,185,129,0.2)', color: 'var(--accent-success)', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                         <RefreshCw size={12} />
@@ -455,6 +456,7 @@ export default function Vocabulary() {
                   </div>
                   {/* Part of speech */}
                   <div style={{ fontSize: 12, color: 'var(--text-muted)', fontStyle: 'italic', marginBottom: 4 }}>{v.definition_data?.partOfSpeech}</div>
+                  {v.definition_data?.meaningId && <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--text-primary)', marginBottom: 4 }}>🇮🇩 {v.definition_data.meaningId}</div>}
                   {/* Definition — 2 lines max */}
                   <div style={{ fontSize: 12, color: 'var(--text-secondary)', lineHeight: 1.55, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden', marginBottom: v.definition_data?.synonyms?.length ? 8 : 0 }}>
                     {v.definition_data?.definition}
@@ -474,8 +476,9 @@ export default function Vocabulary() {
                       <div style={{ fontFamily: 'var(--font-display)', fontSize: 15, fontWeight: 700, color: 'var(--text-primary)' }}>{v.word}</div>
                       <div style={{ fontSize: 12, color: 'var(--text-muted)', fontStyle: 'italic' }}>{v.definition_data?.partOfSpeech}</div>
                     </div>
-                    <span className="badge badge-purple" style={{ fontSize: 12 }}>{v.definition_data?.bandLevel}</span>
+                    {v.definition_data?.bandLevel && <span className="badge badge-purple" style={{ fontSize: 12 }}>{v.definition_data.bandLevel}</span>}
                   </div>
+                  {v.definition_data?.meaningId && <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--text-primary)', marginBottom: 4 }}>🇮🇩 {v.definition_data.meaningId}</div>}
                   <p style={{ fontSize: 12, color: 'var(--text-secondary)', lineHeight: 1.6, marginBottom: v.definition_data?.synonyms?.length ? 8 : 10 }}>
                     {v.definition_data?.definition?.slice(0, 90)}{v.definition_data?.definition?.length > 90 ? '...' : ''}
                   </p>

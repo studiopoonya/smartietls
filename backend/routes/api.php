@@ -19,6 +19,7 @@ use App\Http\Controllers\LevelController;
 use App\Http\Controllers\ProgressController;
 use App\Http\Controllers\PasswordResetController;
 use App\Http\Controllers\SessionController;
+use App\Http\Controllers\StoryController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\VocabularyController;
 use App\Http\Controllers\WeaknessController;
@@ -78,6 +79,10 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/foundation/program', [FoundationController::class, 'program']);
     Route::get('/foundation/program/session', [FoundationController::class, 'daySession']);
     Route::post('/foundation/program/step', [FoundationController::class, 'completeStep']);
+    Route::get('/foundation/stories', [StoryController::class, 'index']);
+    Route::get('/foundation/stories/{slug}', [StoryController::class, 'show']);
+    Route::post('/foundation/stories/{slug}/lookup', [StoryController::class, 'lookup'])->middleware('throttle:60,1');
+    Route::post('/foundation/stories/{slug}/finish', [StoryController::class, 'finish']);
 
     // Grammar Lab
     Route::get('/grammar', [GrammarController::class, 'index']);

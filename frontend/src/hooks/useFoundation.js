@@ -68,3 +68,33 @@ export function useCompleteStep() {
     onError: (err) => toast(err.response?.data?.message ?? 'Your progress could not be saved.', 'error'),
   });
 }
+
+/** The graded stories, with which ones this learner has finished. */
+export function useStories() {
+  return useQuery({
+    queryKey: ['foundation-stories'],
+    queryFn: () => api.get('/foundation/stories').then(r => r.data.stories),
+  });
+}
+
+export function useStory(slug) {
+  return useQuery({
+    queryKey: ['foundation-story', slug],
+    queryFn: () => api.get(`/foundation/stories/${slug}`).then(r => r.data),
+    enabled: !!slug,
+  });
+}
+
+/** Marks a story as read; the list then shows it with a tick. */
+export function useFinishStory(slug) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: () => api.post(`/foundation/stories/${slug}/finish`).then(r => r.data),
+    onSuccess: () => {
+      queryClient.setQueryData(['foundation-stories'], list => list?.map(s => (s.slug === slug ? { ...s, finished: true } : s)));
+      queryClient.setQueryData(['foundation-story', slug], story => (story ? { ...story, finished: true } : story));
+      queryClient.invalidateQueries({ queryKey: ['dashboard'] });
+    },
+    onError: (err) => toast(err.response?.data?.message ?? 'Could not save your progress.', 'error'),
+  });
+}

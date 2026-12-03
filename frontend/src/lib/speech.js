@@ -71,6 +71,40 @@ export function speak(text, { onEnd, onError, rate = 0.9 } = {}) {
   next();
 }
 
+/**
+ * Reads several pieces of text one after another (for example the sentences of a story), and
+ * reports which piece and which word is being read, so the page can highlight it.
+ * Word positions come from the browser's boundary events, which not every voice sends.
+ */
+export function speakSequence(items, { rate = 0.9, startAt = 0, onItem, onBoundary, onEnd } = {}) {
+  window.speechSynthesis.cancel();
+  playbackId += 1;
+  const id = playbackId;
+  let index = startAt;
+  setSpeaking(true);
+
+  const next = () => {
+    if (id !== playbackId) return;
+    if (index >= items.length) { setSpeaking(false); onEnd?.(); return; }
+    onItem?.(index);
+    const current = index;
+    const utterance = new SpeechSynthesisUtterance(items[index]);
+    utterance.rate = rate;
+    const voice = bestVoice();
+    if (voice) utterance.voice = voice;
+    utterance.onboundary = (event) => { if (id === playbackId && event.name !== 'sentence') onBoundary?.(current, event.charIndex); };
+    utterance.onend = () => { index += 1; next(); };
+    utterance.onerror = () => {
+      if (id !== playbackId) return;
+      setSpeaking(false);
+      onEnd?.();
+    };
+    window.speechSynthesis.speak(utterance);
+  };
+
+  next();
+}
+
 export function stopSpeaking() {
   if (!hasSpeechSynthesis) return;
   playbackId += 1;

@@ -1,12 +1,13 @@
 import { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Briefcase, GraduationCap, HeartPulse, Home, Leaf, Mic, BookMarked, RotateCcw, Sprout, Cpu, CheckCircle, CalendarCheck } from 'lucide-react';
+import { Briefcase, GraduationCap, HeartPulse, Home, Leaf, Mic, BookMarked, BookOpen, RotateCcw, Sprout, Cpu, CheckCircle, CalendarCheck } from 'lucide-react';
 import { useFoundationPacks, useFoundationProgram, useRefreshFoundation, useStartWordSession } from '../hooks/useFoundation';
 import { useIsMobile } from '../hooks/useIsMobile';
 import WordSession from '../components/foundation/WordSession';
 import ShadowingPractice from '../components/foundation/ShadowingPractice';
 import DailySession from '../components/foundation/DailySession';
+import { StoryList, StoryReader } from '../components/foundation/Stories';
 
 const PACK_STYLE = {
   everyday: { icon: Home, color: 'var(--accent-primary)' },
@@ -20,8 +21,8 @@ const PACK_STYLE = {
 function Tabs({ value, onChange }) {
   return (
     <div role="tablist" aria-label="English Foundations" style={{ display: 'inline-flex', padding: 3, borderRadius: 12, background: 'var(--bg-elevated)', border: '1px solid var(--border)', marginBottom: 18 }}>
-      {[['today', 'Today', CalendarCheck], ['words', 'Words', BookMarked], ['speak', 'Say it', Mic]].map(([id, label, Icon]) => (
-        <button key={id} type="button" role="tab" data-compact aria-selected={value === id} onClick={() => onChange(id)} style={{ display: 'inline-flex', alignItems: 'center', gap: 6, padding: '8px 14px', borderRadius: 9, fontSize: 14, fontWeight: 700, cursor: 'pointer', border: 'none', background: value === id ? 'var(--accent-lime)' : 'transparent', color: value === id ? 'var(--on-lime)' : 'var(--text-secondary)' }}>
+      {[['today', 'Today', CalendarCheck], ['words', 'Words', BookMarked], ['read', 'Read', BookOpen], ['speak', 'Say it', Mic]].map(([id, label, Icon]) => (
+        <button key={id} type="button" role="tab" data-compact aria-selected={value === id} onClick={() => onChange(id)} style={{ display: 'inline-flex', alignItems: 'center', gap: 6, padding: '8px 12px', borderRadius: 9, fontSize: 14, fontWeight: 700, cursor: 'pointer', border: 'none', background: value === id ? 'var(--accent-lime)' : 'transparent', color: value === id ? 'var(--on-lime)' : 'var(--text-secondary)' }}>
           <Icon size={15} /> {label}
         </button>
       ))}
@@ -107,7 +108,8 @@ function WordsTab({ data }) {
 export default function FoundationEnglish() {
   const isMobile = useIsMobile();
   const [params, setParams] = useSearchParams();
-  const tab = ['words', 'speak'].includes(params.get('tab')) ? params.get('tab') : 'today';
+  const tab = ['words', 'read', 'speak'].includes(params.get('tab')) ? params.get('tab') : 'today';
+  const storySlug = tab === 'read' ? params.get('story') : null;
   const { data, isLoading } = useFoundationPacks();
   const { data: program, isLoading: programLoading } = useFoundationProgram();
 
@@ -123,7 +125,11 @@ export default function FoundationEnglish() {
 
       <Tabs value={tab} onChange={value => setParams(value === 'today' ? {} : { tab: value })} />
 
-      {isLoading || !data || (tab === 'today' && (programLoading || !program)) ? (
+      {tab === 'read' ? (
+        storySlug
+          ? <StoryReader key={storySlug} slug={storySlug} onBack={() => setParams({ tab: 'read' })} onOpen={slug => setParams({ tab: 'read', story: slug })} />
+          : <StoryList onOpen={slug => { setParams({ tab: 'read', story: slug }); window.scrollTo({ top: 0 }); }} />
+      ) : isLoading || !data || (tab === 'today' && (programLoading || !program)) ? (
         <div className="skeleton" style={{ height: 260, borderRadius: 18 }} />
       ) : tab === 'today' ? <DailySession program={program} packs={data.packs} />
         : tab === 'words' ? <WordsTab data={data} /> : <ShadowingPractice packs={data.packs} />}
